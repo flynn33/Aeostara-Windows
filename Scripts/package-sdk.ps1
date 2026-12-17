@@ -18,6 +18,10 @@ if (Test-Path -LiteralPath $outputRoot) { throw 'OutputDirectory must be new; ex
 if (-not (Test-Path -LiteralPath $NuGetExecutable -PathType Leaf)) { throw 'An existing native NuGet executable is required.' }
 $version = [IO.File]::ReadAllText((Join-Path $sourceRoot 'SDK_VERSION')).Trim()
 if ($version -notmatch '^\d+\.\d+\.\d+-rc\.\d+$') { throw 'SDK_VERSION must identify this prerelease candidate.' }
+$manifestVersion = (Get-Content -LiteralPath (Join-Path $sourceRoot 'vcpkg.json') -Raw | ConvertFrom-Json).'version-string'
+if ($manifestVersion -cne $version) { throw 'vcpkg.json version differs from SDK_VERSION.' }
+$versionHeader = Get-Content -LiteralPath (Join-Path $buildRoot 'include/AeostaraCore/SdkVersion.h') -Raw
+if (-not $versionHeader.Contains('#define AEOSTARA_SDK_VERSION "' + $version + '"')) { throw 'SDK build version differs from SDK_VERSION.' }
 $sourceCommit = (& git -C $sourceRoot rev-parse HEAD).Trim()
 if ($LASTEXITCODE -ne 0 -or $sourceCommit -notmatch '^[0-9a-f]{40}$') { throw 'Actual source commit unavailable.' }
 $dirtyLines = @(& git -C $sourceRoot status --porcelain)
