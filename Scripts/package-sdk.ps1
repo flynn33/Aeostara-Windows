@@ -77,8 +77,17 @@ $sdkReadme = [IO.File]::ReadAllText((Join-Path $sourceRoot 'docs\windows\SDK_GUI
 Write-Utf8 (Join-Path $sdkRoot 'README.md') $sdkReadme
 $payload = Inventory $sdkRoot
 foreach ($item in $payload) {
-    if ($item.path -notmatch '^(include/AeostaraCore/[^/]+\.h|lib/x64/(Debug|Release)/AeostaraCore\.lib|lib/cmake/Aeostara/[^/]+\.cmake|share/aeostara/(LICENSE|THIRD_PARTY_NOTICES\.md)|README\.md)$') { throw "Unexpected SDK payload: $($item.path)" }
+    if ($item.path -notmatch '^(include/AeostaraCore/[^/]+\.h|lib/x64/(Debug|Release)/AeostaraCore\.lib|lib/cmake/Aeostara/[^/]+\.cmake|share/aeostara/(LICENSE|NOTICE|THIRD_PARTY_NOTICES\.md)|README\.md)$') { throw "Unexpected SDK payload: $($item.path)" }
 }
+$notices = @('LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md')
+function Assert-Notices([string]$Directory) {
+    foreach ($file in $notices) {
+        if ((Hash (Join-Path $Directory $file)) -ne (Hash (Join-Path $sourceRoot $file))) {
+            throw "Missing or modified notice in ${Directory}: $file"
+        }
+    }
+}
+Assert-Notices (Join-Path $sdkRoot 'share\aeostara')
 foreach ($configuration in @('Debug', 'Release')) { if (-not (Test-Path -LiteralPath (Join-Path $sdkRoot "lib\x64\$configuration\AeostaraCore.lib"))) { throw 'Both binary configurations are required.' } }
 $tuple = [ordered]@{ os='Windows'; architecture='x64'; compiler='MSVC 19.44.35230.0'; toolset='v143'; vcToolsVersion='14.44.35207'; windowsSdk='10.0.26100.0'; language='C++20'; debugRuntime='/MDd'; releaseRuntime='/MD'; exceptions='/EHsc'; rtti='/GR'; debugInformation='/Z7'; diagnosticBackend='LEAN'; systemLibraries=@('bcrypt','ole32') }
 $sdkManifest = [ordered]@{ schema='aeostara.sdk-manifest/1'; packageId='Aeostara.Windows.SDK'; version=$version; sourceCommit=$sourceCommit; sourceDirty=$dirty; publicationEligible=$verified; compatibility=$tuple; semanticSupplementSha256='98539d83ad6199cecc26eb7b9fcb92993073a2e511ebf70191330cd46ba35dc7'; baseCommit='22cf8e5d15f8738ac39abfed1b0337fd135dd12a'; ashCommit='72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123'; ashModel='1.1.0'; codewordSetID='ash-model-1.1.0-aps-2.0.0-dev.1'; codewordSha256='75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65'; payload=$payload; verificationRecordSha256=$verificationHash; signing='unsigned ordinary static SDK'; physicalTargetValidation='pending representative owner deployment' }
@@ -111,15 +120,16 @@ if ($LASTEXITCODE -ne 0) { throw 'Native NuGet pack failed.' }
 $packageName = "Aeostara.Windows.SDK.$version.nupkg"
 $unpacked = Join-Path $workRoot 'normalized-nuget'
 [IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $nugetOutput $packageName), $unpacked)
+Assert-Notices (Join-Path $unpacked 'share\aeostara')
 Zip-Files $unpacked (Join-Path $outputRoot $packageName)
 $developerRoot = Join-Path $workRoot 'developer-kit'
 New-Item -ItemType Directory -Path $developerRoot | Out-Null
 Copy-Item -LiteralPath (Join-Path $sourceRoot 'examples\sdk-client') -Destination (Join-Path $developerRoot 'sdk-client') -Recurse
 Write-Utf8 (Join-Path $developerRoot 'README.md') $sdkReadme
-Copy-Item -LiteralPath (Join-Path $sourceRoot 'LICENSE') -Destination $developerRoot
-Copy-Item -LiteralPath (Join-Path $sourceRoot 'THIRD_PARTY_NOTICES.md') -Destination $developerRoot
+foreach ($file in $notices) { Copy-Item -LiteralPath (Join-Path $sourceRoot $file) -Destination $developerRoot }
+Assert-Notices $developerRoot
 foreach ($item in (Inventory $developerRoot)) {
-    if ($item.path -notmatch '^(README\.md|LICENSE|THIRD_PARTY_NOTICES\.md|sdk-client/(main\.cpp|CMakeLists\.txt|packages\.config|AeostaraSdkClient\.vcxproj|synthetic-input\.json|README\.md))$') { throw "Unexpected developer-kit file: $($item.path)" }
+    if ($item.path -notmatch '^(README\.md|LICENSE|NOTICE|THIRD_PARTY_NOTICES\.md|sdk-client/(main\.cpp|CMakeLists\.txt|packages\.config|AeostaraSdkClient\.vcxproj|synthetic-input\.json|README\.md))$') { throw "Unexpected developer-kit file: $($item.path)" }
 }
 $developerName = "aeostara-windows-sdk-developer-kit-$version.zip"
 Zip-Files $developerRoot (Join-Path $outputRoot $developerName) "aeostara-windows-sdk-developer-kit-$version/"

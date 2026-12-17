@@ -55,5 +55,6 @@ if(AEOSTARA_INSTALL_SDK)
     install(FILES "${PROJECT_BINARY_DIR}/AeostaraConfig.cmake" "${PROJECT_BINARY_DIR}/AeostaraConfigVersion.cmake"
         DESTINATION lib/cmake/Aeostara)
     install(EXPORT AeostaraTargets NAMESPACE Aeostara:: DESTINATION lib/cmake/Aeostara)
-    install(FILES "${PROJECT_SOURCE_DIR}/LICENSE" "${PROJECT_SOURCE_DIR}/THIRD_PARTY_NOTICES.md" DESTINATION share/aeostara)
+    install(FILES "${PROJECT_SOURCE_DIR}/LICENSE" "${PROJECT_SOURCE_DIR}/NOTICE"
+        "${PROJECT_SOURCE_DIR}/THIRD_PARTY_NOTICES.md" DESTINATION share/aeostara)
 endif()
