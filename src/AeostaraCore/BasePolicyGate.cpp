@@ -22,7 +22,7 @@ BasePolicyGate::BasePolicyGate(SemanticEnvironment environment, Json input, Boun
 OperationAttempt<BoundPolicyDecision> BasePolicyGate::evaluateWithChain(const BaseContracts::RecoveryPlan& requested, const BaseContracts::PolicyBundle& bundle) const {
     const auto linkedFailure = [&](OperationFailure failure) {
         try {
-            const std::string source = "https://github.com/flynn33/ASH-Pattern-System/blob/e123f5d7fdbb381179971f721a3292c31eb1cbc2/specs/core/recoverability-semantics.pseudo.md";
+            const std::string source = "https://github.com/flynn33/ASH-Pattern-System/blob/72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123/specs/core/recoverability-semantics.pseudo.md";
             const auto& predecessor = priorChain_.at("diagnostics").array_items().back().at("evidence").at("ashDiagnostic");
             const auto diagnostic = makeAshDiagnosticBundle({"RECOVERY", predecessor.at("stage").get<std::string>(), "BLOCKED", requested.value().at("recoveryPlanID").get<std::string>(),
                 {"Actual policy request rejected before mutation", failure.message}}, "ERROR", failure.message,
@@ -39,7 +39,7 @@ OperationAttempt<BoundPolicyDecision> BasePolicyGate::evaluateWithChain(const Ba
         const auto& actual = std::get<SemanticPlan>(computed);
         if (requested.value().at("planHash") != Json(actual.planHash) || bundle.value().at("bundleHash") != Json(actual.policyBundleHash)) throw std::invalid_argument("Policy plan/bundle content differs from actual independent calculation");
         Json evidence = actual.policyDecisionEvidence; evidence["frozenPlan"] = requested.value(); evidence["frozenBundle"] = bundle.value();
-        const std::string source = "https://github.com/flynn33/ASH-Pattern-System/blob/e123f5d7fdbb381179971f721a3292c31eb1cbc2/specs/core/recoverability-semantics.pseudo.md";
+        const std::string source = "https://github.com/flynn33/ASH-Pattern-System/blob/72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123/specs/core/recoverability-semantics.pseudo.md";
         AshDiagnosticContext context{"RECOVERY", "CLASSIFICATION", "RESOLVED", requested.value().at("recoveryPlanID").get<std::string>(), {"Actual policy rule evaluated against exact immutable plan, target, preimage, inverse, witness and permitted scope"}};
         const auto diagnostic = makeAshDiagnosticBundle(context, "INFO", "Actual complete policy binding authorizes exact mutation plan", evidence, Json::array({Json{{"ruleID", "ASH-RECOVERY-ACTION-001"}, {"ruleFamily", "ASH-RECOVERY"}, {"sourceReference", source}}}), {source, input_.at("policyContext").at("bundle").at("authorityReference").get<std::string>()}, &priorChain_);
         return BoundPolicyDecision{BaseContracts::PolicyDecision(Json{{"policyDecisionID", "policy-" + sha256(evidence.dump())}, {"decision", "ALLOW"}, {"policyBundleID", bundle.value().at("policyBundleID")}, {"reasons", Json::array({"Exact independently evaluated target, witness, preimage and operation scope authorized"})}, {"diagnosticReference", diagnostic.reference}}), diagnostic.chain};

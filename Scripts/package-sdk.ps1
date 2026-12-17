@@ -69,15 +69,15 @@ foreach ($configuration in @('Debug', 'Release')) {
 }
 $cache = Get-Content -LiteralPath (Join-Path $buildRoot 'CMakeCache.txt') -Raw
 if ($cache -notmatch '(?m)^AEOSTARA_DIAGNOSTIC_PROFILE:STRING=LEAN\r?$' -or $cache -notmatch '(?m)^AEOSTARA_INSTALL_SDK:BOOL=ON\r?$') { throw 'Only a lean SDK build can be staged.' }
-$sdkReadme = [IO.File]::ReadAllText((Join-Path $sourceRoot 'docs\windows\SDK_GUIDE.md')).Replace('../../examples/sdk-client/README.md', "https://github.com/flynn33/Aeostara-Windows/blob/$sourceCommit/examples/sdk-client/README.md").Replace('../semantics/ADOPTION.md', "https://github.com/flynn33/Aeostara-Windows/blob/$sourceCommit/docs/semantics/ADOPTION.md")
+$sdkReadme = [IO.File]::ReadAllText((Join-Path $sourceRoot 'docs\windows\SDK_GUIDE.md')).Replace('../../examples/sdk-client/README.md', "https://github.com/flynn33/Aeostara-Windows/blob/$sourceCommit/examples/sdk-client/README.md").Replace('../semantics/ADOPTION.md', "https://github.com/flynn33/Aeostara-Windows/blob/$sourceCommit/docs/semantics/ADOPTION.md").Replace('ASH_CONFORMANCE.md', "https://github.com/flynn33/Aeostara-Windows/blob/$sourceCommit/docs/windows/ASH_CONFORMANCE.md")
 Write-Utf8 (Join-Path $sdkRoot 'README.md') $sdkReadme
 $payload = Inventory $sdkRoot
 foreach ($item in $payload) {
     if ($item.path -notmatch '^(include/AeostaraCore/[^/]+\.h|lib/x64/(Debug|Release)/AeostaraCore\.lib|lib/cmake/Aeostara/[^/]+\.cmake|share/aeostara/(LICENSE|THIRD_PARTY_NOTICES\.md)|README\.md)$') { throw "Unexpected SDK payload: $($item.path)" }
 }
 foreach ($configuration in @('Debug', 'Release')) { if (-not (Test-Path -LiteralPath (Join-Path $sdkRoot "lib\x64\$configuration\AeostaraCore.lib"))) { throw 'Both binary configurations are required.' } }
-$tuple = [ordered]@{ os='Windows'; architecture='x64'; compiler='MSVC 19.44.35223.0'; toolset='v143'; vcToolsVersion='14.44.35207'; windowsSdk='10.0.26100.0'; language='C++20'; debugRuntime='/MDd'; releaseRuntime='/MD'; exceptions='/EHsc'; rtti='/GR'; debugInformation='/Z7'; diagnosticBackend='LEAN'; systemLibraries=@('bcrypt','ole32') }
-$sdkManifest = [ordered]@{ schema='aeostara.sdk-manifest/1'; packageId='Aeostara.Windows.SDK'; version=$version; sourceCommit=$sourceCommit; sourceDirty=$dirty; publicationEligible=$verified; compatibility=$tuple; semanticSupplementSha256='98539d83ad6199cecc26eb7b9fcb92993073a2e511ebf70191330cd46ba35dc7'; baseCommit='774b981ef2267a41c1b1a59497b2b0746a86f32b'; ashCommit='e123f5d7fdbb381179971f721a3292c31eb1cbc2'; payload=$payload; verificationRecordSha256=$verificationHash; signing='unsigned ordinary static SDK'; physicalTargetValidation='pending representative owner deployment' }
+$tuple = [ordered]@{ os='Windows'; architecture='x64'; compiler='MSVC 19.44.35230.0'; toolset='v143'; vcToolsVersion='14.44.35207'; windowsSdk='10.0.26100.0'; language='C++20'; debugRuntime='/MDd'; releaseRuntime='/MD'; exceptions='/EHsc'; rtti='/GR'; debugInformation='/Z7'; diagnosticBackend='LEAN'; systemLibraries=@('bcrypt','ole32') }
+$sdkManifest = [ordered]@{ schema='aeostara.sdk-manifest/1'; packageId='Aeostara.Windows.SDK'; version=$version; sourceCommit=$sourceCommit; sourceDirty=$dirty; publicationEligible=$verified; compatibility=$tuple; semanticSupplementSha256='98539d83ad6199cecc26eb7b9fcb92993073a2e511ebf70191330cd46ba35dc7'; baseCommit='22cf8e5d15f8738ac39abfed1b0337fd135dd12a'; ashCommit='72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123'; ashModel='1.1.0'; codewordSetID='ash-model-1.1.0-aps-2.0.0-dev.1'; codewordSha256='75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65'; payload=$payload; verificationRecordSha256=$verificationHash; signing='unsigned ordinary static SDK'; physicalTargetValidation='pending representative owner deployment' }
 Write-Utf8 (Join-Path $sdkRoot 'share\aeostara\sdk-manifest.json') (($sdkManifest | ConvertTo-Json -Depth 20) + "`n")
 $binaryName = "aeostara-windows-sdk-$version-msvc-v143-x64.zip"
 Zip-Files $sdkRoot (Join-Path $outputRoot $binaryName) "aeostara-windows-sdk-$version/"
@@ -94,7 +94,7 @@ $nuspec = @"
     <requireLicenseAcceptance>false</requireLicenseAcceptance><license type="file">share/aeostara/LICENSE</license><readme>README.md</readme>
     <projectUrl>https://github.com/flynn33/Aeostara-Windows</projectUrl>
     <repository type="git" url="https://github.com/flynn33/Aeostara-Windows" commit="$sourceCommit" />
-    <description>Aeostara Windows native C++20 static SDK. Qualified x64 v143 MSVC 19.44.35223 with matched Debug /MDd or Release /MD and lean diagnostic backend.</description>
+    <description>Aeostara Windows native C++20 static SDK. Qualified x64 v143 MSVC 19.44.35230 with matched Debug /MDd or Release /MD and lean diagnostic backend.</description>
     <tags>native Windows C++20 x64 Aeostara</tags>
   </metadata>
   <files><file src="include\**\*" target="include" /><file src="lib\**\*" target="lib" /><file src="share\**\*" target="share" /><file src="build\native\*" target="build\native" /><file src="README.md" target="" /></files>
@@ -120,7 +120,7 @@ foreach ($item in (Inventory $developerRoot)) {
 $developerName = "aeostara-windows-sdk-developer-kit-$version.zip"
 Zip-Files $developerRoot (Join-Path $outputRoot $developerName) "aeostara-windows-sdk-developer-kit-$version/"
 $assets = @($binaryName, $packageName, $developerName) | ForEach-Object { $path = Join-Path $outputRoot $_; [ordered]@{ name=$_; bytes=(Get-Item -LiteralPath $path).Length; sha256=(Hash $path) } }
-$releaseManifest = [ordered]@{ schema='aeostara.release-manifest/1'; version=$version; sourceCommit=$sourceCommit; sourceDirty=$dirty; tag="sdk/windows/v$version"; prerelease=$true; publicationEligible=$verified; compatibility=$tuple; semanticSupplementSha256=$sdkManifest.semanticSupplementSha256; verificationRecordSha256=$verificationHash; sdkPayload=$sdkManifest.payload; assets=$assets; archiveEntryTimestamp='2000-01-01T00:00:00Z'; stagingRepeatability='fixed entry ordering and timestamp; compare actual repeated output hashes'; compilerBitRepeatability='separate clean-build comparison required; no assumption'; signed=$false }
+$releaseManifest = [ordered]@{ schema='aeostara.release-manifest/1'; version=$version; sourceCommit=$sourceCommit; sourceDirty=$dirty; tag="sdk/windows/v$version"; prerelease=$true; publicationEligible=$verified; compatibility=$tuple; baseCommit=$sdkManifest.baseCommit; ashCommit=$sdkManifest.ashCommit; ashModel=$sdkManifest.ashModel; codewordSetID=$sdkManifest.codewordSetID; codewordSha256=$sdkManifest.codewordSha256; semanticSupplementSha256=$sdkManifest.semanticSupplementSha256; verificationRecordSha256=$verificationHash; sdkPayload=$sdkManifest.payload; assets=$assets; archiveEntryTimestamp='2000-01-01T00:00:00Z'; stagingRepeatability='fixed entry ordering and timestamp; compare actual repeated output hashes'; compilerBitRepeatability='separate clean-build comparison required; no assumption'; signed=$false }
 Write-Utf8 (Join-Path $outputRoot 'release-manifest.json') (($releaseManifest | ConvertTo-Json -Depth 20) + "`n")
 $sumNames = @($binaryName, $packageName, $developerName, 'release-manifest.json') | Sort-Object
 $sums = ($sumNames | ForEach-Object { "$(Hash (Join-Path $outputRoot $_))  $_" }) -join "`n"

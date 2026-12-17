@@ -15,7 +15,7 @@ namespace Aeostara {
 using AshState = std::array<unsigned char, 9>;
 enum class MappingStatus { Mapped, Ambiguous, Blocked, Failed };
 enum class SystemClass { Stable, Unstable, Correctable, Degraded, Contained, Failed, SafeHalt };
-enum class RecoveryCategory { NoAction, NormalizeState, ApplyCorrection, FallbackRequired, ContainmentRequired, EscalationRequired, TerminalNoRecovery };
+enum class RecoveryCategory { NoAction, TargetResolutionRequired, ApplyCorrection, FallbackRequired, ContainmentActive, ExternalEscalationRequired, TerminalNoRecovery };
 enum class OperationPhase { Parse, Normalize, Project, Diagnose, Classify, Plan, Policy, Backup,
     Execute, Verify, Rollback, Fallback, Contain, Halt, Audit, Export };
 enum class OperationCode { Ambiguous, Blocked, Failed, InvalidInput, UnsupportedEvidence,
@@ -71,6 +71,8 @@ struct Projection final {
     std::string completeSemanticInputHash;
     Json diagnosticChain;
 };
+// Application-specific reachability against the adopted catalog, kept
+// separate from the structural APS AdmissibilityResult for all 512 realms.
 struct StateDiagnostic final {
     AshState state{};
     std::string admissibility;
@@ -78,6 +80,7 @@ struct StateDiagnostic final {
     std::string normalizationStatus;
     std::string recoverabilityRelevance;
     bool valid = false;
+    std::size_t reachableCount = 0;
     std::vector<AshState> orbit;
     std::vector<std::string> ruleIDs;
     Json diagnosticChain;
@@ -86,9 +89,12 @@ struct SemanticAnalysis final {
     Projection projection;
     StateDiagnostic diagnostic;
     SystemClass stateClass = SystemClass::Failed;
-    RecoveryCategory recovery = RecoveryCategory::EscalationRequired;
+    RecoveryCategory recovery = RecoveryCategory::ExternalEscalationRequired;
     std::optional<AshState> selectedTarget;
     std::optional<std::string> selectedFallbackID;
+    Json operationalContext;
+    Json assessment;
+    Json fallback;
     std::string witnessID;
     Json diagnosticChain;
 };
@@ -144,4 +150,15 @@ SystemClass classifySystemState(const StateDiagnostic& diagnostic, bool safeHalt
 Json stateJson(const AshState& state);
 AshState parseAshState(const Json& value);
 const std::array<AshState, 16>& canonicalCodewords();
+std::string stateSignature(const AshState& state);
+std::string realmID(const AshState& state);
+std::string orbitID(const AshState& state);
+std::string codewordID(const AshState& codeword);
+std::string transitionID(const AshState& codeword);
+
+// Pure APS 2.0 operations. Context and assessment use the Aeostara
+// OperationalContext and StateAssessment JSON contracts. No write is authorized.
+Json assessState(const Json& candidate, const Json& context, const Json& runtimeMode);
+std::string verifyCorrection(const Json& assessment, const Json& context, const Json& observed);
+Json selectFallback(const Json& assessment, const Json& context);
 } // namespace Aeostara

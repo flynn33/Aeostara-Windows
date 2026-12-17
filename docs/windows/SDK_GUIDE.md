@@ -4,17 +4,19 @@ The SDK is the `AeostaraCore` static library with curated public headers, reloca
 
 The repository's Apache License, Version 2.0 is included in each package. Read the included LICENSE for the complete terms. Copyright (c) 2026 James Daley, Raven Forge Software.
 
-The qualified tuple is Windows x64, Visual Studio 2022 v143, MSVC 19.44.35223, VCToolsVersion 14.44.35207, Windows SDK 10.0.26100.0 and C++20. Use /MDd with Debug or /MD with Release, exceptions, RTTI and the corresponding iterator debug setting. Embedded /Z7 producer debug information avoids a required external compiler PDB. Cross-toolset, x86, ARM64, /MT and mixed Debug/Release use are rejected. This candidate does not promise a compiler-independent C++ ABI.
+The qualified tuple is Windows x64, Visual Studio 2022 v143, MSVC 19.44.35230, VCToolsVersion 14.44.35207, Windows SDK 10.0.26100.0 and C++20. Use /MDd with Debug or /MD with Release, exceptions, RTTI and the corresponding iterator debug setting. Embedded /Z7 producer debug information avoids a required external compiler PDB. Cross-toolset, x86, ARM64, /MT and mixed Debug/Release use are rejected. This candidate does not promise a compiler-independent C++ ABI.
 
 `find_package(Aeostara CONFIG REQUIRED)` provides `Aeostara::Core`. Set `CMAKE_PREFIX_PATH` to the extracted SDK root. The native NuGet package is `Aeostara.Windows.SDK`; its `build/native` props and targets supply relative include/library paths and validate compatibility. The package has no runtime dependency package. Windows `bcrypt` and `ole32` are transitive system libraries. The host supplies the matching Microsoft runtime and toolchain.
 
-The installed CMake configuration exposes the full candidate identity as `Aeostara_SDK_VERSION`; its numeric package comparison uses the `0.1.0` base version. The native version API, header ABI marker, NuGet metadata, and package manifests carry the complete `0.1.0-rc.1` identity from `SDK_VERSION`.
+The installed CMake configuration exposes the full candidate identity as `Aeostara_SDK_VERSION`; its numeric package comparison uses the `0.1.0` base version. The native version API, header ABI marker, NuGet metadata, and package manifests carry the complete `0.1.0-rc.2` identity from `SDK_VERSION`.
 
 The [installed client](../../examples/sdk-client/README.md) demonstrates both integration routes using public headers and synthetic data. It exercises an authorized repair, rejection before configuration mutation, truthful verified restoration after failure, and paired incident export. Extract the developer kit beside the SDK, or restore the `.nupkg` from a local folder feed. Do not add the producer source checkout or a dependency cache to client search paths.
 
 ## Semantic boundary and migration
 
-The [adopted supplement](../semantics/ADOPTION.md) binds the two immutable upstream authorities. `SemanticEnvironment::adoptedDirect()` and `adoptedClaims()` select the explicit adopted domain bindings. A complete semantic input supplies snapshots and hashes, profile/revision, evidence, lifecycle context, recognized-state and fallback registries, invariant and policy identities, and any selected validated witness and inverse rule. Projection, diagnosis and planning own no writer.
+This SDK uses Aeostara `22cf8e5` and APS `72b0a4e`. ASH-Model 1.1.0 preserves the eighth coordinate in all 16 transition masks. Rank 09 uses mask 305. A previous rank 09 mask of 306 remains a valid state only. Rebuild indexes, witnesses, hashes, assessments and authorizations from versioned source evidence before migration. Preserve observations unchanged. Do not execute an unresolved correction. See the [migration guide](ASH_CONFORMANCE.md).
+
+The [adopted supplement](../semantics/ADOPTION.md) supplies the application profile. `SemanticEnvironment::adoptedDirect()` and `adoptedClaims()` select the explicit adopted domain bindings. A complete semantic input supplies snapshots and hashes, profile/revision, evidence, lifecycle context, recognized-state and fallback registries, invariant and policy identities, and any selected validated witness and inverse rule. Projection, diagnosis and planning own no writer.
 
 The pre-SDK public JSON type is replaced by the owned `Aeostara::Json` value. Serialization functions use that value, strict bounded parsing, exact decimal normalization and canonical ordering. Hosts must migrate third-party JSON values at their own boundary. The SDK neither distributes nor requires the old JSON dependency.
 
@@ -34,4 +36,4 @@ Diagnostics retain bounded structured evidence. Lean defaults are 64 events, 4 K
 
 Developer collection is best effort. Collector loss is reported through bounded diagnostic errors and measured health, without changing an otherwise completed business operation. Required canonical diagnostic chains and durable business audit retain their execution gates. Collection loss during a failed operation remains secondary evidence and does not replace its primary failure or restoration outcome.
 
-This release candidate qualifies the assigned host and synthetic/adversarial cases recorded in its manifest. Representative deployment hardware, storage/ACL behavior and crash/reboot recovery remain owner validation. No signing identity is required or asserted for the ordinary static package.
+Refer to the verification record for the tested host and synthetic cases. Representative deployment hardware, storage/ACL behavior and crash/reboot recovery remain owner validation. No signing identity is required or asserted for the ordinary static package.

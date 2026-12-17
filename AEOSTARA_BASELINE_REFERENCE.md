@@ -1,23 +1,14 @@
-# Aeostara Baseline Reference
+# Aeostara Windows SDK 0.1.0-rc.2 baseline
 
-| Field | Value |
-|---|---|
-| Source repository | `flynn33/aeostara` |
-| Release tag | `v1.0.0` |
-| Release commit | `774b981ef2267a41c1b1a59497b2b0746a86f32b` |
-| ASH baseline commit | `e123f5d7fdbb381179971f721a3292c31eb1cbc2` |
-| Base package | `aeostara-base-design-v1.0.0.zip` |
+| Authority | Version | Git commit |
+|---|---|---|
+| [Aeostara](https://github.com/flynn33/aeostara/tree/22cf8e5d15f8738ac39abfed1b0337fd135dd12a) | 2.0.0-dev.1, revision 2026-12-15.2 | `22cf8e5d15f8738ac39abfed1b0337fd135dd12a` |
+| [ASH Pattern System](https://github.com/flynn33/ASH-Pattern-System/tree/72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123) | 2.0.0-dev.1 | `72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123` |
 
-## Verification
+The ASH-Model 1.1.0 codeword set is `ash-model-1.1.0-aps-2.0.0-dev.1`. Its ordered compact JSON array has SHA-256 `75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65`. The [pinned base manifest](https://github.com/flynn33/aeostara/blob/22cf8e5d15f8738ac39abfed1b0337fd135dd12a/conformance/manifest.json) binds the source assets. A version string alone cannot identify these development snapshots.
 
-The pinned base release is verified by resolving `flynn33/aeostara:v1.0.0` and comparing it with `774b981ef2267a41c1b1a59497b2b0746a86f32b`.
+See [migration and conformance](docs/windows/ASH_CONFORMANCE.md) before reusing application data. The [adopted supplement](docs/semantics/ADOPTION.md) continues to supply application-specific bindings. The prior SDK and its original pins remain available at [0.1.0-rc.1](https://github.com/flynn33/Aeostara-Windows/tree/sdk/windows/v0.1.0-rc.1).
 
-```text
-git ls-remote --tags https://github.com/flynn33/aeostara.git 'v1.0.0^{}'
-```
+## Reproduction
 
-The contract inventory is verified from the pinned release with the source repository command:
-
-```text
-python3 ci/validate_schemas.py .
-```
+Use a clean sibling checkout at the specified Aeostara commit. Run `python ci/generate_base_contracts.py ../aeostara-main --check` and the [native test presets](docs/windows/BUILD_AND_TEST.md). The SDK has no runtime dependency on the sibling checkout or Python.

@@ -89,8 +89,8 @@ struct WindowsAtomicFileSystem::State final {
     Handle open(const Path& path, bool allowMissing = false) const { const auto text = checked(path); Handle handle(CreateFileW(text.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, nullptr));
         if (handle.value == INVALID_HANDLE_VALUE) { const auto error = GetLastError(); if (allowMissing && error == ERROR_FILE_NOT_FOUND) return handle; throw NativeFailure("Open scoped regular file", error); } requireRegular(handle.value); return handle; }
     DiagnosticBundle diagnostic(const std::string& operation, const Json& evidence, bool failed) const {
-        const std::string source = "https://github.com/flynn33/ASH-Pattern-System/blob/e123f5d7fdbb381179971f721a3292c31eb1cbc2/specs/core/recoverability-semantics.pseudo.md";
-        const std::string interfaceSource = "https://github.com/flynn33/aeostara/blob/774b981ef2267a41c1b1a59497b2b0746a86f32b/specs/interfaces/IFileSystem.pseudo.md";
+        const std::string source = "https://github.com/flynn33/ASH-Pattern-System/blob/72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123/specs/core/recoverability-semantics.pseudo.md";
+        const std::string interfaceSource = "https://github.com/flynn33/aeostara/blob/22cf8e5d15f8738ac39abfed1b0337fd135dd12a/specs/interfaces/IFileSystem.pseudo.md";
         const Json* parent = persistence ? &persistence->diagnosticChain().value() : nullptr;
         const auto bundle = makeAshDiagnosticBundle(AshDiagnosticContext{"RECOVERY", "RECOVERY", failed ? "BLOCKED" : "RESOLVED", "filesystem-" + sha256(Json{{"operation", operation}, {"evidence", evidence}}.dump()), {operation}}, failed ? "ERROR" : "INFO", operation, evidence,
             Json::array({Json{{"ruleID", "ASH-RECOVERY-ACTION-001"}, {"ruleFamily", "ASH-RECOVERY"}, {"sourceReference", source}}}), {source, interfaceSource}, parent);

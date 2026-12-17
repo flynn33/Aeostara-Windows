@@ -124,7 +124,7 @@ IHealingEngine::HealResult HealingEngine::healSemantic(const std::string& path, 
             result.rawHashBefore = sha256(original);
             const auto invariants = environment_->evaluateInvariants(input, Json::parse(original), "LIFECYCLE_SUCCESS_POSTCONDITION", Json::array());
             if (!invariants.passed) throw std::runtime_error("Mandatory read-only lifecycle predicate unavailable or violated");
-            const std::string source = "https://github.com/flynn33/ASH-Pattern-System/blob/e123f5d7fdbb381179971f721a3292c31eb1cbc2/specs/core/system-state-classification.pseudo.md";
+            const std::string source = "https://github.com/flynn33/ASH-Pattern-System/blob/72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123/specs/core/system-state-classification.pseudo.md";
             auto bundle = makeAshDiagnosticBundle({"STATE_VALIDITY", "CLASSIFICATION", "RESOLVED", planned.planHash,
                 {"Actual captured observation remains unchanged; all mandatory predicates passed; STABLE maps to NO_ACTION"}}, "INFO", "Read-only semantic lifecycle verified",
                 Json{{"inputHash", hashCompleteSemanticInput(input)}, {"stateClass", to_string(planned.analysis.stateClass)}, {"recoveryCategory", to_string(planned.analysis.recovery)}, {"configurationWriteCalls", 0}},

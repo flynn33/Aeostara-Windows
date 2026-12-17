@@ -154,3 +154,7 @@ if(AEOSTARA_DIAGNOSTIC_PROFILE STREQUAL "DEVELOPMENT")
 else()
     add_test(NAME DiagnosticFoundationTests COMMAND DiagnosticFoundationTests lean)
 endif()
+
+add_executable(AshModelConformanceTests conformance/AshModelConformanceTests.cpp)
+target_link_libraries(AshModelConformanceTests PRIVATE AeostaraCore)
+add_test(NAME AshModelConformanceTests COMMAND AshModelConformanceTests)

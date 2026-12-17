@@ -2,6 +2,7 @@
 // Copyright (c) 2026 James Daley, Raven Forge Software.
 // SPDX-License-Identifier: Apache-2.0
 #include <AeostaraCore/HealingEngine.h>
+#include <AeostaraCore/SemanticMapping.h>
 #include <AeostaraCore/JsonConfigAdapter.h>
 #include <AeostaraCore/BackupManager.h>
 #include <AeostaraCore/Version.h>
@@ -71,6 +72,25 @@ public:
 private:
     BackupManager actual_;
 };
+// Assessment is pure. A selected target still needs an application witness
+// and a fresh, content-bound policy decision before any configuration write.
+void assessmentExample() {
+    Json context{{"context_version", "1"}, {"context_id", "sdk-demo"}, {"registry_versions", Json{{"aps", "2.0"}}},
+        {"propagation_risk_policy", "block"}, {"containment_policy", "restrict"}, {"halt_policy", "terminal"},
+        {"allowed_stable_states", Json::array({"000000000", "001100101"})}, {"preferred_state", nullptr},
+        {"fallback_policy_instance", Json{{"policy_id", "FALLBACK-STATE-999"}, {"candidates", Json::array()}}}};
+    const auto ambiguous = assessState("100110001", context, "NORMAL");
+    require(ambiguous.at("category") == Json("TARGET_RESOLUTION_REQUIRED") && ambiguous.at("selected_target").is_null(),
+            "The host must choose between equally reachable targets");
+    context["preferred_state"] = "000000000";
+    const auto correction = assessState("100110001", context, "NORMAL");
+    require(correction.at("codeword_id") == Json("APS-CW-09") && correction.at("delta") == Json("100110001"),
+            "ASH-Model rank 09 must use mask 305");
+    require(verifyCorrection(correction, context, "000000000") == "RECOVERED" &&
+            verifyCorrection(correction, context, "001100101") == "RECOVERY_FAILED",
+            "Verification must require the exact selected target");
+    std::cout << "APS 2.0 assessment and target resolution passed\n";
+}
 Json readOnlyInput(const Json& seed) {
     auto input = seed;
     input["observedSnapshot"]["document"] = seed.at("desiredSnapshot").at("document");
@@ -142,6 +162,7 @@ int wmain(int argc, wchar_t** argv) {
     try {
         const auto destination = std::filesystem::absolute(argv[2]); require(!std::filesystem::exists(destination), "Output directory already exists");
         const auto input = Json::parse(read(argv[1]));
+        assessmentExample();
         for (int kind = 0; kind < 4; ++kind) scenario(input, destination / ("scenario-" + std::to_string(kind)), kind);
         require(AeostaraVersion::toString() == AEOSTARA_SDK_VERSION, "Installed binary API and public header candidate versions differ");
         std::cout << "SDK=" << AeostaraVersion::toString() << " publicConsumerAssertions=passed\n"; return 0;

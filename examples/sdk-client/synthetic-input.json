@@ -59,9 +59,9 @@
   },
   "ashAuthorityReference": {
     "authority": "ASH",
-    "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+    "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
     "sourcePath": "specs/core/codeword-set.pseudo.md",
-    "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+    "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
     "status": "derived_fixed_canonical_C"
   },
   "applicableInvariants": {
@@ -166,11 +166,11 @@
       },
       "codewordSetRef": {
         "repository": "flynn33/ASH-Pattern-System",
-        "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+        "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
         "path": "specs/core/codeword-set.pseudo.md",
-        "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+        "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
       },
-      "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+      "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
     },
     "externalAuthorityReachable": true,
     "containmentBoundaryBreached": false
@@ -248,7 +248,7 @@
     "bundleSha256": "c68bc8b85cdfe697e8fd69ad89a553e18c2bcc692270978df698e54597ab1f82",
     "evaluationRequest": {
       "recoveryCategory": "APPLY_CORRECTION",
-      "planContentSha256": "06a8df6c6cedd5d307856d1c049b81cd2e2e1bee9006b32347deeb34e3140056",
+      "planContentSha256": "4865cde2243794412a79573f5db5deae4fcf030789d2c42e0d2e3f63d1cb7853",
       "adapterTargetIdentity": "fixture:configuration:demo-state-carrier",
       "targetIdentity": {
         "state": [
@@ -278,7 +278,7 @@
       "rawBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
       "canonicalBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
       "inverseRuleID": "JASH-DEMO-CARRIER-INVERSE-V1",
-      "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+      "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
     },
     "decisionEvidence": {
       "availability": "not_executed",
@@ -410,9 +410,9 @@
       },
       "codewordSetRef": {
         "repository": "flynn33/ASH-Pattern-System",
-        "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+        "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
         "path": "specs/core/codeword-set.pseudo.md",
-        "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+        "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
       },
       "invariantBundleRef": {
         "bundleID": "AEOSTARA-DEMO-INVARIANTS-V1",

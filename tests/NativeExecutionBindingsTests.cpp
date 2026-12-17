@@ -93,7 +93,7 @@ struct Harness final {
     Harness() {
         fs->files["configuration"] = input.at("observedSnapshot").at("rawUtf8").get<std::string>(); fs->version = input.at("observedSnapshot").at("revision").get<std::string>();
         session = std::make_shared<NativeExecutionSession>(environment(input), input, "configuration", "2026-10-11T18:00:00Z", fs, adapter, backup, audit, createDefaultDiagnostics(), std::shared_ptr<BaseBindings::IPolicyGate>{}, std::make_shared<TestClock>());
-        const std::string source = "https://github.com/flynn33/ASH-Pattern-System/blob/e123f5d7fdbb381179971f721a3292c31eb1cbc2/specs/core/ash-state-space.pseudo.md";
+        const std::string source = "https://github.com/flynn33/ASH-Pattern-System/blob/72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123/specs/core/ash-state-space.pseudo.md";
         BaseBindings::BaseDocumentBindings docs({{document(input.at("observedSnapshot"), "OBSERVED"), input.at("observedSnapshot").at("rawUtf8").get<std::string>()}, {document(input.at("desiredSnapshot"), "DESIRED"), input.at("desiredSnapshot").at("rawUtf8").get<std::string>()}},
             environment(input), input, Json::array({Json{{"ruleID", "ASH-STATE-STRUCTURE-001"}, {"ruleFamily", "ASH-STATE"}, {"sourceReference", source}}}), {source});
         observed = success(docs.observe(document(input.at("observedSnapshot"), "OBSERVED"))); desired = success(docs.desiredIntent(document(input.at("desiredSnapshot"), "DESIRED"), false)); spec = success(docs.projectionSpecification());

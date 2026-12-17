@@ -23,8 +23,8 @@ public:
 }
 int exerciseAuditBindings() {
     try {
-        const auto rules = Json::array({Json{{"ruleID", "ASH-STATE-STRUCTURE-001"}, {"ruleFamily", "ASH-STATE"}, {"sourceReference", "https://github.com/flynn33/ASH-Pattern-System/blob/e123f5d7fdbb381179971f721a3292c31eb1cbc2/specs/core/ash-state-space.pseudo.md"}}});
-        const std::vector<std::string> sources{"https://github.com/flynn33/aeostara/blob/774b981ef2267a41c1b1a59497b2b0746a86f32b/specs/interfaces/IAuditSink.pseudo.md"};
+        const auto rules = Json::array({Json{{"ruleID", "ASH-STATE-STRUCTURE-001"}, {"ruleFamily", "ASH-STATE"}, {"sourceReference", "https://github.com/flynn33/ASH-Pattern-System/blob/72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123/specs/core/ash-state-space.pseudo.md"}}});
+        const std::vector<std::string> sources{"https://github.com/flynn33/aeostara/blob/22cf8e5d15f8738ac39abfed1b0337fd135dd12a/specs/interfaces/IAuditSink.pseudo.md"};
         const auto bundle = makeDiagnosticBundle("AUDIT", "INFO", "Actual audit test phase evidence", Json{{"state", stateJson(AshState{})}}, rules, sources);
         auto storage = std::make_shared<AuditStorage>(); BaseAuditSink sink("audit.jsonl", storage);
         const auto reference = success(sink.registerDiagnosticChain(BaseContracts::DiagnosticChain(bundle.chain)));

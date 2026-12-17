@@ -1,6 +1,6 @@
 # Build and test the Windows SDK
 
-Install Visual Studio 2022 with native C++ development and test tools, qualified v143 MSVC 19.44.35223 (VCToolsVersion 14.44.35207), Windows SDK 10.0.26100.0, and CMake 3.28 or later. The qualified release host used CMake/CTest 4.4.2 and VSTest 17.14. A standalone native NuGet CLI is needed only for package construction and local-folder restore. No vcpkg dependency is fetched.
+Install Visual Studio 2022 with native C++ development and test tools, qualified v143 MSVC 19.44.35230 (VCToolsVersion 14.44.35207), Windows SDK 10.0.26100.0, and CMake 3.28 or later. The qualified release host used CMake/CTest 4.4.2 and VSTest 17.14. A standalone native NuGet CLI is needed only for package construction and local-folder restore. No vcpkg dependency is fetched.
 
 `debug` and `release` configure the shared source development build with tests enabled and the DEVELOPMENT diagnostic profile. Build/test presets select the requested configuration explicitly:
 

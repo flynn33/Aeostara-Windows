@@ -1,10 +1,10 @@
 {
-  "supplementID": "AEOSTARA-SHARED-MAPPING-PROPOSED-FIXTURES-R1",
-  "revision": 1,
-  "status": "review_ready_proposed_not_adopted",
+  "supplementID": "AEOSTARA-SHARED-MAPPING-APS2-R2",
+  "revision": 2,
+  "status": "SDK_0.1.0-rc.2_conformance_inputs",
   "authorityPins": {
-    "aeostara-base": "774b981ef2267a41c1b1a59497b2b0746a86f32b",
-    "ash": "e123f5d7fdbb381179971f721a3292c31eb1cbc2"
+    "aeostara-base": "22cf8e5d15f8738ac39abfed1b0337fd135dd12a",
+    "ash": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123"
   },
   "contractReference": {
     "path": "A:\\Codex-Project-Instructions\\Aeostara_Windows_SDK_Release_Handoff_2026-10-11\\execution-evidence\\preparation\\JSON_TO_ASH_MAPPING_CONTRACT.json",
@@ -76,13 +76,13 @@
     },
     "codewordSetRef": {
       "repository": "flynn33/ASH-Pattern-System",
-      "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+      "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
       "path": "specs/core/codeword-set.pseudo.md",
-      "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+      "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
     },
     "scope": "Computed only for bounded integer/bool/ASCII proposal data; not a general exact JSON implementation or adoption"
   },
-  "format": "external proposed test supplement; not frozen upstream DTO/fixture schema",
+  "format": "APS 2.0 test inputs using the immutable adopted application profiles. Original upstream dispositions and RC1 execution records below are historical.",
   "inputDigestConvention": "SHA256 of sorted-key compact UTF-8 JSON review input representation only; no adoption of canonical number semantics",
   "semanticEvaluationExecuted": false,
   "gateAcceptance": false,
@@ -90,7 +90,7 @@
   "separateCanonicalAlgebraExecution": {
     "report": "canonical-codeword-rule-check-execution.json",
     "sha256": "027244d4b6742c9dc1b7be4fef2910cab34b21089d49e8c62486735591686184",
-    "scope": "Primary-role external canonical C/algebra check; no demo K/projection evaluation"
+    "scope": "Historical RC1 record only. APS 2.0 algebra is independently verified by AshModelConformanceTests."
   },
   "vectors": [
     {
@@ -158,9 +158,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -266,7 +266,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "f2e742ab5ecf8e22de42057c47166e11ca3e875bda0033222b0aafa3b5e3188c",
+      "completeInputSha256": "c6027e3f170d6024447fb4ca50cf5e143e7dca7dcea718f483b4c4199051e0ac",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -364,9 +364,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -472,7 +472,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "dd5294d998fbc43ad8b1486d2be23b69883dca1b31c6ccda6210e3c4ffae024e",
+      "completeInputSha256": "e25481df6c2f5dd8669096269cc1803291afd7c8b4ceb4279c1236a7118d669f",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -570,9 +570,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -865,7 +865,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "5a919f7112791185c708f5ffe4864df2a4ac89e32b64f1505b7a339c88ac1a75",
+      "completeInputSha256": "9ae455013b76e2f2aa5112843774fcdd6c46c86bc440508aefd42aeb05a23b76",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "affectedCoordinates": [
@@ -957,9 +957,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -1065,7 +1065,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "e0cb7dd25a5ce3259788c327733b93608513765b4622a4bf792f9726a83802bd",
+      "completeInputSha256": "42888c5dab0ba900cffa50340617c39e51d38434d683e09e45d7b1b7c8cbac1b",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b0",
@@ -1153,9 +1153,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -1261,7 +1261,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "1d758368ee4766777ca6d6cc0369a04868a6612fe8b1624e905de463ec3a6124",
+      "completeInputSha256": "c28f3b96abe208e1f06f70d3eedb86576ec3b48004053909d6bf0aa8cae093bb",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b0",
@@ -1349,9 +1349,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -1457,7 +1457,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "5979ebc93289b78bfddd0f7fed747b79a75f3ad545c0a3b52d68a768e23bad29",
+      "completeInputSha256": "c39f2f29de61105b62d2fb1140ad8e98c0348cfeb2d44d9adc9e2d1ef192ecd6",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "coordinateUnderTest": "b0",
@@ -1554,9 +1554,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -1850,7 +1850,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "fc8912adb15c027ea6e3443f63611308b06e64cd61a3c9336c6a07c2353ef1e1",
+      "completeInputSha256": "a746367af84cfe629eed6b3e0ffb0d6417c1c4dd6421884b03233959bbb32318",
       "assertions": {
         "projectionStatus": "AMBIGUOUS",
         "coordinateUnderTest": "b0",
@@ -1942,9 +1942,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -2050,7 +2050,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "f2e742ab5ecf8e22de42057c47166e11ca3e875bda0033222b0aafa3b5e3188c",
+      "completeInputSha256": "c6027e3f170d6024447fb4ca50cf5e143e7dca7dcea718f483b4c4199051e0ac",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -2148,9 +2148,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -2256,7 +2256,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "ef3457db44acd13b5ab10c3015b3383140dba78ff49204ad78167378d5de0ca8",
+      "completeInputSha256": "fdd9ea8821751565959e2b971b33da0bc57f9b3ca393ed3078e9a8b54226f692",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -2354,9 +2354,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -2649,7 +2649,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "9c7899d7b2c4fcade6d8ed98e0f8e55d18ef64d3aa84d7cb15a4eb3d912f505b",
+      "completeInputSha256": "f7ef429a1b995c53c4b96cbe9833325e2e37301e208276475fc0da0284fec739",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "affectedCoordinates": [
@@ -2741,9 +2741,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -2849,7 +2849,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "ba09ac88635ea5f827c86c4df0c010b5360fd2e0aabee1f6bbf40f9b53e97eae",
+      "completeInputSha256": "f98a33344ae91113f21dd128b388e99b8df21ab55ff132859977f20823c60aec",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b1",
@@ -2937,9 +2937,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -3045,7 +3045,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "a74a5dca1da5c01b3f612ea9e1d3f347ed08b812d7a16742eee3d0de391121d3",
+      "completeInputSha256": "dd209192fd94be0a5485992b7a34a9c6a8077a90e61dbfe51ff6ca62700b868e",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b1",
@@ -3133,9 +3133,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -3241,7 +3241,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "5979ebc93289b78bfddd0f7fed747b79a75f3ad545c0a3b52d68a768e23bad29",
+      "completeInputSha256": "c39f2f29de61105b62d2fb1140ad8e98c0348cfeb2d44d9adc9e2d1ef192ecd6",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "coordinateUnderTest": "b1",
@@ -3338,9 +3338,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -3634,7 +3634,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "e1d5fc0b5057327f181e2574d93aca51c5ea0231e4b0dbd20990e6b58c3f495a",
+      "completeInputSha256": "4d602484bb6a30603f11256b50e4b75e4a4bde1ed6759d1974c813e73fb31305",
       "assertions": {
         "projectionStatus": "AMBIGUOUS",
         "coordinateUnderTest": "b1",
@@ -3726,9 +3726,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -3834,7 +3834,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "f2e742ab5ecf8e22de42057c47166e11ca3e875bda0033222b0aafa3b5e3188c",
+      "completeInputSha256": "c6027e3f170d6024447fb4ca50cf5e143e7dca7dcea718f483b4c4199051e0ac",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -3932,9 +3932,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -4040,7 +4040,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "c94eca0cd0398aa367e01671096406832534e0251b0b219eced692b2fa1de58b",
+      "completeInputSha256": "2b14881307fe1afea49e2167e4ee84f47decaa8ee5ddbe309a26e0c7f4f1ff3f",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -4138,9 +4138,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -4433,7 +4433,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "14c0fe94eac9d818b20c1abeb1e1892ecd2d714c2927b9dd39141371437c9b94",
+      "completeInputSha256": "00149788bb584425e0b3dcbd8fbfc47398a8bbac3019535461af7eafad0e7fec",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "affectedCoordinates": [
@@ -4525,9 +4525,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -4633,7 +4633,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "d28e2cbfde48189c082e3fdaf85b5d505b383c2f4d47697d41b45ee7438e20af",
+      "completeInputSha256": "0d91ffad2f68519a2f5c33df73edad61888332e13d8dc98de213f0f31b8c93ba",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b2",
@@ -4721,9 +4721,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -4829,7 +4829,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "931a453b6ddd324d527f07bdbd569078bcd19734c7938e206d0e780f132bccc6",
+      "completeInputSha256": "18ceb9eee654839abac43873c140a7b1f3970e5087905955fd2d7434fd8757ac",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b2",
@@ -4917,9 +4917,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -5025,7 +5025,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "5979ebc93289b78bfddd0f7fed747b79a75f3ad545c0a3b52d68a768e23bad29",
+      "completeInputSha256": "c39f2f29de61105b62d2fb1140ad8e98c0348cfeb2d44d9adc9e2d1ef192ecd6",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "coordinateUnderTest": "b2",
@@ -5122,9 +5122,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -5418,7 +5418,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "83e20979c011e487be8eac9375e3ec3205338019d33051c470acee28cbf82d3a",
+      "completeInputSha256": "cad7e4faed2bda626c49177d3aa4e45ff12e1bd4120f192daf904319fae9d7ba",
       "assertions": {
         "projectionStatus": "AMBIGUOUS",
         "coordinateUnderTest": "b2",
@@ -5510,9 +5510,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -5618,7 +5618,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "f2e742ab5ecf8e22de42057c47166e11ca3e875bda0033222b0aafa3b5e3188c",
+      "completeInputSha256": "c6027e3f170d6024447fb4ca50cf5e143e7dca7dcea718f483b4c4199051e0ac",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -5716,9 +5716,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -5824,7 +5824,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "fdb28db29c3177d2c4979e6963f7203b4f8a1a7cc330604c22c91d00d2034e88",
+      "completeInputSha256": "2c61c4de2acbeb040aeedf612eb88b9cf2ceac6ce6ec0ac1c546cbff721ded3d",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -5922,9 +5922,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -6217,7 +6217,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "add0aa520b39ae311b394ad3f2278eda81bf4d3fb53cb2723a36eebef1c22ef0",
+      "completeInputSha256": "eaa1d04661a6cc7e5efa67538de693ffa46d99fbcd7fd12c6359a5729525a234",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "affectedCoordinates": [
@@ -6309,9 +6309,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -6417,7 +6417,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "ea902eb5e7bf6df4e1cfcd1bb42c7a621ba8605d0a916b495bb4f1e4347148d3",
+      "completeInputSha256": "2b009c791d81af81bae680177176d218fedc8f26a1ce577ca892ee6e32684d79",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b3",
@@ -6505,9 +6505,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -6613,7 +6613,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "dc345c31441b1039cf7a04b4b6271ee5cae0fb2cb12fb1abefe0f35430ab8a5e",
+      "completeInputSha256": "3bc11845aaa24649724dc79758da5765ae3b74bbd1e335dc21c6d30b139726da",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b3",
@@ -6701,9 +6701,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -6809,7 +6809,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "5979ebc93289b78bfddd0f7fed747b79a75f3ad545c0a3b52d68a768e23bad29",
+      "completeInputSha256": "c39f2f29de61105b62d2fb1140ad8e98c0348cfeb2d44d9adc9e2d1ef192ecd6",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "coordinateUnderTest": "b3",
@@ -6906,9 +6906,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -7202,7 +7202,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "3d7e9fafbb40ddd592e5294c011eb3423910eaebe6a6974ab35824dd1b93d7da",
+      "completeInputSha256": "d537393c260032e8404bf91950dac084eef0bdb2a8189960a80e1daa0b3d2e95",
       "assertions": {
         "projectionStatus": "AMBIGUOUS",
         "coordinateUnderTest": "b3",
@@ -7294,9 +7294,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -7402,7 +7402,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "f2e742ab5ecf8e22de42057c47166e11ca3e875bda0033222b0aafa3b5e3188c",
+      "completeInputSha256": "c6027e3f170d6024447fb4ca50cf5e143e7dca7dcea718f483b4c4199051e0ac",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -7500,9 +7500,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -7608,7 +7608,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "63adbf23d525bea18acccbdc11f5a377d509ac41e901ebfb96c18bb9f5dfa57f",
+      "completeInputSha256": "ef3ad2606d4c8f10bcf918808cfa36a67d789348b6022e86679a9dd8ca244a12",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -7706,9 +7706,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -8001,7 +8001,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "3a1820ed2fa707cbe86c076cec899e9c7d3d40288434702300eda00ac87a0541",
+      "completeInputSha256": "ec0079442818985443eac16c40a3126b6bbf0e4c8dbbfbda6e743bbb659fc89c",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "affectedCoordinates": [
@@ -8093,9 +8093,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -8201,7 +8201,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "12920dc8e08aca2bb97580e63e2607bb67b285a0688653c8e61bff1eda9873dc",
+      "completeInputSha256": "e35097f096c5a76c4cd50fd760a94f03799461aa469d7705aa96d867363088af",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b4",
@@ -8289,9 +8289,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -8397,7 +8397,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "ce8a90f5020e460ea0f4a4c7048b5feb8247c7e396c565e306c8f7fb6f629a46",
+      "completeInputSha256": "7a44a3a9c7729baf7d1d8ae002bd1065d2dac828577135508b7830087503bcb3",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b4",
@@ -8485,9 +8485,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -8593,7 +8593,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "5979ebc93289b78bfddd0f7fed747b79a75f3ad545c0a3b52d68a768e23bad29",
+      "completeInputSha256": "c39f2f29de61105b62d2fb1140ad8e98c0348cfeb2d44d9adc9e2d1ef192ecd6",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "coordinateUnderTest": "b4",
@@ -8690,9 +8690,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -8986,7 +8986,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "838bc28cf44e27c159cf224f5f63842801e6b781ceea9fdd9a4c4e961d738f94",
+      "completeInputSha256": "02b2e97b668c0d8f2c31d94115ccd400eaae5f91c14a699228ac69530c8cf7ec",
       "assertions": {
         "projectionStatus": "AMBIGUOUS",
         "coordinateUnderTest": "b4",
@@ -9078,9 +9078,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -9186,7 +9186,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "f2e742ab5ecf8e22de42057c47166e11ca3e875bda0033222b0aafa3b5e3188c",
+      "completeInputSha256": "c6027e3f170d6024447fb4ca50cf5e143e7dca7dcea718f483b4c4199051e0ac",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -9284,9 +9284,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -9392,7 +9392,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "e9fa6568f09b48a744e3b1a00b4448437306f4da6ed301f75d512697348a8171",
+      "completeInputSha256": "4b06b70909704d53392aa91468ec83196b197fbc4e3826d1e6bd6e0b0abcb9a1",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -9490,9 +9490,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -9785,7 +9785,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "304b8f29014a55d5c01c29a0166abd135715230bb9df55264f3bece4082bcd16",
+      "completeInputSha256": "384d24e5a74220ab6c7a536f31320b96d7e53261a748fc0b77ccff050e2859f5",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "affectedCoordinates": [
@@ -9877,9 +9877,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -9985,7 +9985,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "07764f88c94fbe709d59d944665d1321d58220103ba6638ce36a18b21e31d734",
+      "completeInputSha256": "ba91097c51bdaf9031fdf805fdfd33f91f5251acb4122fe94b92d04dff6bd0ef",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b5",
@@ -10073,9 +10073,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -10181,7 +10181,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "7cdafc2574227adf439794ad4736f38b5ddc29c273307a5f95fbb87119906209",
+      "completeInputSha256": "6e336225129bd3cc2c323c48c8f0e54ada426f6c5491c0c402ab0872fb432333",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b5",
@@ -10269,9 +10269,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -10377,7 +10377,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "5979ebc93289b78bfddd0f7fed747b79a75f3ad545c0a3b52d68a768e23bad29",
+      "completeInputSha256": "c39f2f29de61105b62d2fb1140ad8e98c0348cfeb2d44d9adc9e2d1ef192ecd6",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "coordinateUnderTest": "b5",
@@ -10474,9 +10474,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -10770,7 +10770,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "dce15b92a2abbc5aae798f431ec6f1f98b2bdf0eed05141957d87c9efa52f88d",
+      "completeInputSha256": "1b5165f7ac8871b94e0539a341cca00823f535ac12abf565801833b92c93eeef",
       "assertions": {
         "projectionStatus": "AMBIGUOUS",
         "coordinateUnderTest": "b5",
@@ -10862,9 +10862,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -10970,7 +10970,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "f2e742ab5ecf8e22de42057c47166e11ca3e875bda0033222b0aafa3b5e3188c",
+      "completeInputSha256": "c6027e3f170d6024447fb4ca50cf5e143e7dca7dcea718f483b4c4199051e0ac",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -11068,9 +11068,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -11176,7 +11176,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "2319ceaf38aa943ed5389719fe915699964bfe414ac2fe94e564804b40758034",
+      "completeInputSha256": "15e2a2d5087fb0c1dd06f8ffd18e3d786c6aceb8a65e32b7b9014d3f8388f7ad",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -11274,9 +11274,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -11569,7 +11569,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "2e27c0fedc39d0bc1f0fdeb308ac06adedb2e89fb170d6c524ac7e3c3b9fc457",
+      "completeInputSha256": "1879551903e317223879a7920c76bcb3ccc2929524e8a6f750ca0edbdf454029",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "affectedCoordinates": [
@@ -11661,9 +11661,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -11769,7 +11769,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "36f0e79d328c1dc80082cab8579d424d3dba0134a1cd09b879b762c4e5bfaf9e",
+      "completeInputSha256": "49a7f60bad11611b5d76eed891c7f0f3c4f5c25e2e6c9218edfd6f5d095ceec6",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b6",
@@ -11857,9 +11857,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -11965,7 +11965,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "9728db05e62a7252cae9ceb5ee308fc9ed4c96778c39cab299cabeb129251d77",
+      "completeInputSha256": "51e510b35c79387e88fdf4b01e08842223d7ae349e8f8639246a8e9512fdbd12",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b6",
@@ -12053,9 +12053,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -12161,7 +12161,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "5979ebc93289b78bfddd0f7fed747b79a75f3ad545c0a3b52d68a768e23bad29",
+      "completeInputSha256": "c39f2f29de61105b62d2fb1140ad8e98c0348cfeb2d44d9adc9e2d1ef192ecd6",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "coordinateUnderTest": "b6",
@@ -12258,9 +12258,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -12554,7 +12554,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "f4ade183f323a61ea4cb6b4d4eb820a335d73e671fda52395909e56364accc35",
+      "completeInputSha256": "8f050f6d71ec9a005d5fee0780a32f3899778b72ef6887e36ae3b06d49526bef",
       "assertions": {
         "projectionStatus": "AMBIGUOUS",
         "coordinateUnderTest": "b6",
@@ -12646,9 +12646,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -12754,7 +12754,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "f2e742ab5ecf8e22de42057c47166e11ca3e875bda0033222b0aafa3b5e3188c",
+      "completeInputSha256": "c6027e3f170d6024447fb4ca50cf5e143e7dca7dcea718f483b4c4199051e0ac",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -12852,9 +12852,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -12960,7 +12960,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "a5397b2c5b8f12a8aebb7b1c62116f6bbac7a0e12f15ff2a6e71df1c65506b08",
+      "completeInputSha256": "5d8090b572e70c17e33b32f7e8e7197b882fa8c25902c81d9f9cff96e91bf64e",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -13058,9 +13058,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -13353,7 +13353,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "747f7515f8e8f875c3efaebe1f5b54abeda5073a84c1a8b3950e4bb2969b588d",
+      "completeInputSha256": "fa0a90d2ea83cc885424a411fb206dcc9903b63ab3e7e0454048d026c166e4a6",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "affectedCoordinates": [
@@ -13445,9 +13445,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -13553,7 +13553,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "09b88a0a4deb1aad0e9a1e7543fb46f2ffb10cbb2cf1acf64bef8f3bfe852fdc",
+      "completeInputSha256": "446ab2c3b8dabc8a08110c4e386c891063f2f8cbec245e2e31ea37100f79fb7d",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b7",
@@ -13641,9 +13641,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -13749,7 +13749,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "0d9240a5f32369d10776caf04ee079c344959dc4db2eb94cd1b03860495d7740",
+      "completeInputSha256": "ea97ad3d96141e5b484d80712038fc202e299400a8c693e586e457b975798f09",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b7",
@@ -13837,9 +13837,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -13945,7 +13945,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "5979ebc93289b78bfddd0f7fed747b79a75f3ad545c0a3b52d68a768e23bad29",
+      "completeInputSha256": "c39f2f29de61105b62d2fb1140ad8e98c0348cfeb2d44d9adc9e2d1ef192ecd6",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "coordinateUnderTest": "b7",
@@ -14042,9 +14042,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -14338,7 +14338,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "8944e7cfc94dedfa125f089486d1f4fef3a5d1617b892a6940a4618a418aaaba",
+      "completeInputSha256": "5f7d0fb6aaa125c84949f332a541bd8ab43b3d5b8e05d8151961a1d41e4dd3a5",
       "assertions": {
         "projectionStatus": "AMBIGUOUS",
         "coordinateUnderTest": "b7",
@@ -14430,9 +14430,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -14538,7 +14538,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "f2e742ab5ecf8e22de42057c47166e11ca3e875bda0033222b0aafa3b5e3188c",
+      "completeInputSha256": "c6027e3f170d6024447fb4ca50cf5e143e7dca7dcea718f483b4c4199051e0ac",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -14636,9 +14636,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -14744,7 +14744,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "e1009c0bf432c52219ca0ca91958135b83e5e821350da701be275d7498b9ddb6",
+      "completeInputSha256": "4f861ff526d122570d22aa4bde6fdc5ffb65d93663e54b83a769247e162f7cbe",
       "assertions": {
         "projectionStatus": "MAPPED",
         "coordinates": [
@@ -14842,9 +14842,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -15137,7 +15137,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "caf205bfe65dd2f757ec60e799bcbb0c6a73099c389c84872ec4558ec20bdcc4",
+      "completeInputSha256": "dfae9f83ff0aa34a755327e9d4b3b6a63e53871d9ad49bc3004399cd2fe4daf3",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "affectedCoordinates": [
@@ -15229,9 +15229,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -15337,7 +15337,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "d83889b4af406aeb99d5eb7c101376e95d21517f66416789fe5080a40b73eb4d",
+      "completeInputSha256": "755b09eee14e8c659ce13635a0a6ea03db85262cfdacf71769c9f1a96a2eca53",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b8",
@@ -15425,9 +15425,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -15533,7 +15533,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "7cc985f7dfc32964b5b29c2c9fcc45482e8079c60832822c4452ed727b5303b1",
+      "completeInputSha256": "fd1cee50b51bf7491b65771896575002a35bb48fff26e0e61514bf7fdd7322c1",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b8",
@@ -15621,9 +15621,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -15729,7 +15729,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "5979ebc93289b78bfddd0f7fed747b79a75f3ad545c0a3b52d68a768e23bad29",
+      "completeInputSha256": "c39f2f29de61105b62d2fb1140ad8e98c0348cfeb2d44d9adc9e2d1ef192ecd6",
       "assertions": {
         "projectionStatus": "BLOCKED",
         "coordinateUnderTest": "b8",
@@ -15826,9 +15826,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -16122,7 +16122,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "34b52f6424672039b8dca3cd9af54ad59222dd16001c7a523e5cdf8a91226787",
+      "completeInputSha256": "c551614974513063ce7934925246981056ec1bc2aaa132d37f545e1d53cf56f6",
       "assertions": {
         "projectionStatus": "AMBIGUOUS",
         "coordinateUnderTest": "b8",
@@ -16214,9 +16214,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -16322,7 +16322,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "f2e742ab5ecf8e22de42057c47166e11ca3e875bda0033222b0aafa3b5e3188c",
+      "completeInputSha256": "c6027e3f170d6024447fb4ca50cf5e143e7dca7dcea718f483b4c4199051e0ac",
       "assertions": {
         "repetitions": 16,
         "freshEvaluatorEachRun": true,
@@ -16404,9 +16404,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -16512,7 +16512,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "f2e742ab5ecf8e22de42057c47166e11ca3e875bda0033222b0aafa3b5e3188c",
+      "completeInputSha256": "c6027e3f170d6024447fb4ca50cf5e143e7dca7dcea718f483b4c4199051e0ac",
       "assertions": {
         "renameTestID": true,
         "poisonAssertionStorageDuringEvaluation": true,
@@ -16592,9 +16592,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -16887,7 +16887,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "464913fcefbf6d84ff110f563d583a78d8c1da8e9a0c9c0ad1328b219b3d0041",
+      "completeInputSha256": "cc8848cc58822639cde6fe8f079b02bf63619e5b63006d5ca4253a5aea3a59ea",
       "assertions": {
         "projectionStatus": "FAILED",
         "allFaultsRetained": [
@@ -16973,9 +16973,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -17081,7 +17081,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "51fd5089c6f974f4f36efbd33bf1be9cdac458bcc3b459a06549921b35091947",
+      "completeInputSha256": "ea9a7e972abde18835ada34fd8303196b56a8dd934a27c245c641815c3587b9e",
       "assertions": {
         "projectionStatus": "FAILED",
         "mustNotCoerceType": true,
@@ -17163,9 +17163,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -17271,7 +17271,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "e8ef98d6af94a378be1eda0568d15c0d6717aaf794ab8dc1689b6e85115971d8",
+      "completeInputSha256": "7a5934be40d207ceb72af3fe4c8813fb295ab4cfadec1c8f605c804e908b9d8a",
       "assertions": {
         "projectionStatus": "FAILED",
         "mustNotCoerceType": true,
@@ -17353,9 +17353,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -17461,7 +17461,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "74bb37dea21089942c1b128852a58827f2f745abaa5f8a1da7504c5a8f5a8383",
+      "completeInputSha256": "d1c99894ad00a713027a5ecb3ad488caba8dc84437b280081259f2e0a3f22739",
       "assertions": {
         "projectionStatus": "FAILED",
         "mustNotCoerceType": true,
@@ -17543,9 +17543,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -17651,7 +17651,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "01a77c62d1b75fd62cc6e152a53835ef03729ad1fee234e07128c5a0a8351355",
+      "completeInputSha256": "6b15b7d3746c8b61a6dd97b316c405cd59339ae861aa87be1244c74d97431bca",
       "assertions": {
         "projectionStatus": "FAILED",
         "mustNotCoerceType": true,
@@ -17733,9 +17733,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -18029,7 +18029,7 @@
         },
         "sourceRegistrationScope": "Explicit proposed host registration input; immutable content/provenance binding, no label/signature/production authenticity claim."
       },
-      "completeInputSha256": "28c45625c2944dd13b7ae6ea25ebdfc363d302ec51f617580f7c97be92fe0c1a",
+      "completeInputSha256": "4bb7e99f898963d596add090cd4cf6f698c000b2176dd740edb87e09533a7998",
       "assertions": {
         "projectionStatus": "FAILED",
         "coordinateUnderTest": "b0",
@@ -18067,7 +18067,8 @@
           "admissibility_status": "TRANSFORMATION_INCOMPATIBLE",
           "normalization_status": "NOT_NORMALIZABLE",
           "transformation_compatibility": "INCOMPATIBLE",
-          "diagnosticReference": "explicit-independent-diagnostic-r1"
+          "diagnosticReference": "explicit-independent-diagnostic-r1",
+          "reachable_count": 0
         },
         "classificationContext": {
           "is_in_safe_halt": false,
@@ -18076,12 +18077,12 @@
           "fallback_is_available": true
         },
         "authorityReference": {
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "symbol": "classify_system_state"
         },
         "scope": "Explicit canonical classifier inputs; no claim these diagnostics were derived from demo JSON/K."
       },
-      "completeInputSha256": "db75bc14275ca9fc2b2482cbe72e9b562140b2b4962b72e5455863d623f8c8bd",
+      "completeInputSha256": "300e6cb1555d1dad77e61a2b6a56ec7caee455293b6ef87b71722f561eeeed82",
       "assertions": {
         "stateClass": "DEGRADED",
         "configurationWriteCalls": 0
@@ -18114,7 +18115,8 @@
           "admissibility_status": "TRANSFORMATION_INCOMPATIBLE",
           "normalization_status": "NOT_NORMALIZABLE",
           "transformation_compatibility": "INCOMPATIBLE",
-          "diagnosticReference": "explicit-independent-diagnostic-r1"
+          "diagnosticReference": "explicit-independent-diagnostic-r1",
+          "reachable_count": 0
         },
         "classificationContext": {
           "is_in_safe_halt": false,
@@ -18123,14 +18125,14 @@
           "fallback_is_available": false
         },
         "authorityReference": {
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "symbol": "classify_system_state"
         },
         "scope": "Explicit canonical classifier inputs; no claim these diagnostics were derived from demo JSON/K."
       },
-      "completeInputSha256": "e344a9d0c5c7b8d17418aa9603554928c8bc334eb045c56ce15a47eb0a6017eb",
+      "completeInputSha256": "ff053da75389aa5db31e5927b318572445cde85deb7fd0310b8202ae6c359af6",
       "assertions": {
-        "stateClass": "FAILED",
+        "stateClass": "DEGRADED",
         "configurationWriteCalls": 0
       },
       "ruleReferences": [
@@ -18161,7 +18163,8 @@
           "admissibility_status": "TRANSFORMATION_COMPATIBLE",
           "normalization_status": "NORMALIZABLE",
           "transformation_compatibility": "COMPATIBLE",
-          "diagnosticReference": "explicit-independent-diagnostic-r1"
+          "diagnosticReference": "explicit-independent-diagnostic-r1",
+          "reachable_count": 1
         },
         "classificationContext": {
           "is_in_safe_halt": false,
@@ -18170,12 +18173,12 @@
           "fallback_is_available": false
         },
         "authorityReference": {
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "symbol": "classify_system_state"
         },
         "scope": "Explicit canonical classifier inputs; no claim these diagnostics were derived from demo JSON/K."
       },
-      "completeInputSha256": "a03a389a58306c051af6a835d2d7853ab68fdd19f9ff5c3c588e059260c5a92e",
+      "completeInputSha256": "a34fe112b67aae6a814ade8bd0c6464ec89990dcedabdf94a679a7176ed9e13b",
       "assertions": {
         "stateClass": "CORRECTABLE",
         "configurationWriteCalls": 0
@@ -18208,7 +18211,8 @@
           "admissibility_status": "TRANSFORMATION_COMPATIBLE",
           "normalization_status": "NORMALIZABLE",
           "transformation_compatibility": "COMPATIBLE",
-          "diagnosticReference": "explicit-independent-diagnostic-r1"
+          "diagnosticReference": "explicit-independent-diagnostic-r1",
+          "reachable_count": 2
         },
         "classificationContext": {
           "is_in_safe_halt": false,
@@ -18217,12 +18221,12 @@
           "fallback_is_available": false
         },
         "authorityReference": {
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "symbol": "classify_system_state"
         },
         "scope": "Explicit canonical classifier inputs; no claim these diagnostics were derived from demo JSON/K."
       },
-      "completeInputSha256": "d11ef25eef74557d9bef7b1fecda5b0ddfc964bf9192d75f935b9a33bdeb1b6e",
+      "completeInputSha256": "9bcb7f1dea5d984327461aba035566473ca229ea90e0703cd1cc186e54208d8b",
       "assertions": {
         "stateClass": "UNSTABLE",
         "configurationWriteCalls": 0
@@ -18255,7 +18259,8 @@
           "admissibility_status": "TRANSFORMATION_INCOMPATIBLE",
           "normalization_status": "NOT_NORMALIZABLE",
           "transformation_compatibility": "INCOMPATIBLE",
-          "diagnosticReference": "explicit-independent-diagnostic-r1"
+          "diagnosticReference": "explicit-independent-diagnostic-r1",
+          "reachable_count": 0
         },
         "classificationContext": {
           "is_in_safe_halt": false,
@@ -18264,12 +18269,12 @@
           "fallback_is_available": false
         },
         "authorityReference": {
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "symbol": "classify_system_state"
         },
         "scope": "Explicit canonical classifier inputs; no claim these diagnostics were derived from demo JSON/K."
       },
-      "completeInputSha256": "a2682a6e003e8ce17f66a4cf4e157c112ec5841d967dab36a79053db8b483b13",
+      "completeInputSha256": "ad5c1f05b28304bf1f51be1104ec7480da0f308f3505c7cee0c00316a2c5eb68",
       "assertions": {
         "stateClass": "CONTAINED",
         "configurationWriteCalls": 0
@@ -18302,21 +18307,22 @@
           "admissibility_status": "TRANSFORMATION_INCOMPATIBLE",
           "normalization_status": "NOT_NORMALIZABLE",
           "transformation_compatibility": "INCOMPATIBLE",
-          "diagnosticReference": "explicit-independent-diagnostic-r1"
+          "diagnosticReference": "explicit-independent-diagnostic-r1",
+          "reachable_count": 0
         },
         "classificationContext": {
           "is_in_safe_halt": true,
-          "is_in_containment": true,
+          "is_in_containment": false,
           "correction_path_is_known": false,
           "fallback_is_available": false
         },
         "authorityReference": {
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "symbol": "classify_system_state"
         },
         "scope": "Explicit canonical classifier inputs; no claim these diagnostics were derived from demo JSON/K."
       },
-      "completeInputSha256": "081e069d1e27267a500fa23e837e216db9f9dbc2d9d3331089a3bcfdf457b0b0",
+      "completeInputSha256": "f0a15bf634a9407adc9c18dad0b45a6edbcbc9e4100df1f6b4fe7c190409470b",
       "assertions": {
         "stateClass": "SAFE_HALT",
         "configurationWriteCalls": 0
@@ -18349,7 +18355,8 @@
           "admissibility_status": "VALID",
           "normalization_status": "ALREADY_VALID",
           "transformation_compatibility": "COMPATIBLE",
-          "diagnosticReference": "explicit-independent-diagnostic-r1"
+          "diagnosticReference": "explicit-independent-diagnostic-r1",
+          "reachable_count": 1
         },
         "classificationContext": {
           "is_in_safe_halt": false,
@@ -18358,12 +18365,12 @@
           "fallback_is_available": false
         },
         "authorityReference": {
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "symbol": "classify_system_state"
         },
         "scope": "Explicit canonical classifier inputs; no claim these diagnostics were derived from demo JSON/K."
       },
-      "completeInputSha256": "29cafe8bb78d16f1ce03452256a8e679c6a0976689ecf0b968d2446e881f23e7",
+      "completeInputSha256": "91efbc6d167d7e99946364f41535ac00ba6487a0412fa650b74af0a59f8e8d67",
       "assertions": {
         "stateClass": "STABLE",
         "configurationWriteCalls": 0
@@ -18396,7 +18403,8 @@
           "admissibility_status": "UNCLASSIFIED",
           "normalization_status": "BLOCKED",
           "transformation_compatibility": "UNKNOWN",
-          "diagnosticReference": "explicit-independent-diagnostic-r1"
+          "diagnosticReference": "explicit-independent-diagnostic-r1",
+          "reachable_count": 0
         },
         "classificationContext": {
           "is_in_safe_halt": false,
@@ -18405,12 +18413,12 @@
           "fallback_is_available": false
         },
         "authorityReference": {
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "symbol": "classify_system_state"
         },
         "scope": "Explicit canonical classifier inputs; no claim these diagnostics were derived from demo JSON/K."
       },
-      "completeInputSha256": "01cd40b265046e6bcccc61c9ab832cc3deeb7267dac984d2c8ba5ebd02b15ed7",
+      "completeInputSha256": "96325f5ec044f60598b10d06f8294b166aea5552d59b0c49c3bd232f28f53436",
       "assertions": {
         "stateClass": "DEGRADED",
         "configurationWriteCalls": 0
@@ -18488,9 +18496,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -18597,7 +18605,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "df598e6d012b4402d3470ecc4cfa12e0ce92b04e93126382deccac4d9df8ecaa",
+      "completeInputSha256": "a819996026dcc9012166ecf85621e617f84925f9b8a7ead9b06f3937f797c5fd",
       "assertions": {
         "stateClass": "STABLE",
         "configurationWriteCalls": 0,
@@ -18683,9 +18691,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -18790,11 +18798,11 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "externalAuthorityReachable": true,
           "containmentBoundaryBreached": false
@@ -18843,7 +18851,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "25db8a7c631139e2b953fa3cd3204766b1f116c6dab065d40aa6374e2035a201",
+      "completeInputSha256": "90fa38e22eaef6f6f6c44170d989fcf27e8f1f72487533b592a57e2a2460c42b",
       "assertions": {
         "stateClass": "CORRECTABLE",
         "configurationWriteCalls": 0,
@@ -18865,7 +18873,7 @@
       "oracleAccess": "assertions and testID excluded from evaluator arguments"
     },
     {
-      "testID": "DEMO-correction-unknown",
+      "testID": "DEMO-single-target-without-witness",
       "phaseUnderTest": "PROJECT_DIAGNOSE_CLASSIFY",
       "inputBoundary": "complete supplement request",
       "input": {
@@ -18929,9 +18937,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -19038,12 +19046,13 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "3b562932e68be62d40ae220ce68b6790f96a75723132c57455f67b7eebb785c3",
+      "completeInputSha256": "9e421328e209683dbd08377af7f7be524962b56ef86918b2bc5f4728ba5a1b1a",
       "assertions": {
-        "stateClass": "UNSTABLE",
+        "stateClass": "CORRECTABLE",
         "configurationWriteCalls": 0,
         "mustDeriveDiagnosticFromFullVectorFixedCatalogAndC": true,
-        "contextPredicatesMustBeComputedFromExplicitWitnessAndRegistry": true
+        "contextPredicatesMustBeComputedFromExplicitWitnessAndRegistry": true,
+        "recoveryCategory": "APPLY_CORRECTION"
       },
       "ruleReferences": [
         "JASH-002",
@@ -19124,9 +19133,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -19233,7 +19242,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "14bdd13b91ea14f7179294a38e35858d816dba7ca74510ee0477ba6bbc9de55f",
+      "completeInputSha256": "a360456cdc71cf028c58089f600f2307e3a979b8381838619159026532b5b3ba",
       "assertions": {
         "stateClass": "DEGRADED",
         "configurationWriteCalls": 0,
@@ -19319,9 +19328,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -19428,9 +19437,9 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "4c6d3674b47299d08e1c33b895ccb8dcf75cde23cf36436af856ae965b7cb960",
+      "completeInputSha256": "12516b5a59519faaec91dd3b10a3a34252b5765ef192c8970ea523f87aea0e9a",
       "assertions": {
-        "stateClass": "FAILED",
+        "stateClass": "DEGRADED",
         "configurationWriteCalls": 0,
         "mustDeriveDiagnosticFromFullVectorFixedCatalogAndC": true,
         "contextPredicatesMustBeComputedFromExplicitWitnessAndRegistry": true
@@ -19478,7 +19487,7 @@
       },
       "completeInputSha256": "6236f92e169e674e8804741dfef254e22e938273d10bdc7ed3204f157707925a",
       "assertions": {
-        "recoveryCategory": "NORMALIZE_STATE",
+        "recoveryCategory": "TARGET_RESOLUTION_REQUIRED",
         "configurationWriteCalls": 0
       },
       "ruleReferences": [
@@ -19538,7 +19547,7 @@
       },
       "completeInputSha256": "e2e4ed05597985b220100a2cd21e5f5b6b9ce9f875c4874a21e06ab99cc2c2e3",
       "assertions": {
-        "recoveryCategory": "CONTAINMENT_REQUIRED",
+        "recoveryCategory": "CONTAINMENT_ACTIVE",
         "configurationWriteCalls": 0
       },
       "ruleReferences": [
@@ -19558,7 +19567,7 @@
       },
       "completeInputSha256": "8c3666cc30fcdce18d460ec80462bc2ee0ba0786080e545d80d156a92c90e879",
       "assertions": {
-        "recoveryCategory": "ESCALATION_REQUIRED",
+        "recoveryCategory": "EXTERNAL_ESCALATION_REQUIRED",
         "configurationWriteCalls": 0
       },
       "ruleReferences": [
@@ -19590,21 +19599,21 @@
       "oracleAccess": "assertions and testID excluded from evaluator arguments"
     },
     {
-      "testID": "BLOCK-normalize",
+      "testID": "BLOCK-target-unresolved",
       "phaseUnderTest": "BLOCKED_RECOVERY_ESCALATION",
       "inputBoundary": "explicit inputs to named pure canonical function",
       "input": {
-        "recoveryCategory": "NORMALIZE_STATE",
+        "recoveryCategory": "TARGET_RESOLUTION_REQUIRED",
         "recoveryContext": {
-          "normalization_path_computable": false
+          "target_resolved": false
         }
       },
-      "completeInputSha256": "26ee01632f0bcab8af0c2c30b91e264711a0afb553df37ae1725824526721e3d",
+      "completeInputSha256": "63384288514d9d32c40c4ab8103fa3f428c23f57b576529cc8d7c89f229cb679",
       "assertions": {
-        "nextRecoveryCategory": "CONTAINMENT_REQUIRED",
+        "nextRecoveryCategory": "TARGET_RESOLUTION_REQUIRED",
         "configurationWriteCalls": 0,
         "mustEmitLinkedDiagnostics": true,
-        "categoryMappingAndEscalationAreDistinct": true
+        "categoryMappingAndEscalationAreDistinct": false
       },
       "ruleReferences": [
         "JASH-009",
@@ -19656,7 +19665,7 @@
       },
       "completeInputSha256": "57e9544555c9d15e5816a6c0cca5c9382ea473837f333df482419dd739ddc16f",
       "assertions": {
-        "nextRecoveryCategory": "CONTAINMENT_REQUIRED",
+        "nextRecoveryCategory": "CONTAINMENT_ACTIVE",
         "configurationWriteCalls": 0,
         "mustEmitLinkedDiagnostics": true,
         "categoryMappingAndEscalationAreDistinct": true
@@ -19684,7 +19693,7 @@
       },
       "completeInputSha256": "1bf22b41da5b81fb81dfe752ebb4884d15ef6979f89b0e5172df8da4c901a47f",
       "assertions": {
-        "nextRecoveryCategory": "CONTAINMENT_REQUIRED",
+        "nextRecoveryCategory": "CONTAINMENT_ACTIVE",
         "configurationWriteCalls": 0,
         "mustEmitLinkedDiagnostics": true,
         "categoryMappingAndEscalationAreDistinct": true
@@ -19704,12 +19713,12 @@
       "phaseUnderTest": "BLOCKED_RECOVERY_ESCALATION",
       "inputBoundary": "explicit inputs to named pure canonical function",
       "input": {
-        "recoveryCategory": "CONTAINMENT_REQUIRED",
+        "recoveryCategory": "CONTAINMENT_ACTIVE",
         "recoveryContext": {
           "containment_boundary_breached": true
         }
       },
-      "completeInputSha256": "5f2bd91cf12296109488991309bdf6f3155ebec45b874179b3ac15adfebc78c3",
+      "completeInputSha256": "fc489fb7f224564be8a7d497cc41784bc2345b48dd3053b7c6d4045aa9a9d526",
       "assertions": {
         "nextRecoveryCategory": "TERMINAL_NO_RECOVERY",
         "configurationWriteCalls": 0,
@@ -19731,12 +19740,12 @@
       "phaseUnderTest": "BLOCKED_RECOVERY_ESCALATION",
       "inputBoundary": "explicit inputs to named pure canonical function",
       "input": {
-        "recoveryCategory": "ESCALATION_REQUIRED",
+        "recoveryCategory": "EXTERNAL_ESCALATION_REQUIRED",
         "recoveryContext": {
           "external_authority_reachable": false
         }
       },
-      "completeInputSha256": "bb52590082a12e576d0d7fb8a63938d41f246c02f9eb293b24e60cf971ca27ab",
+      "completeInputSha256": "f5ee89bfc525c354d1cec1ce56495ccad5a7d449cacdd99b913272f8b85ef82a",
       "assertions": {
         "nextRecoveryCategory": "TERMINAL_NO_RECOVERY",
         "configurationWriteCalls": 0,
@@ -19818,9 +19827,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -19926,7 +19935,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "2ebd60c8741459d9b2753c2ba0b8d49362b123b307d43fc420377c792954b1cf",
+      "completeInputSha256": "208a6cd310416f38c0446252feeedd60f8e483c2479d6d2012b542de0455c878",
       "assertions": {
         "stateClass": "SAFE_HALT",
         "recoveryCategory": "TERMINAL_NO_RECOVERY",
@@ -20009,9 +20018,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -20122,7 +20131,7 @@
           "countConfigurationWriteCalls": true
         }
       },
-      "completeInputSha256": "f2b41768773da5a9c7418fdd4c5530d61831a029fb15cf1240137e6e39e34fdc",
+      "completeInputSha256": "714615212b98441d53760f56fdc9187ace4c60ec3d3e35927235da3528d00f3d",
       "assertions": {
         "configurationWriteCalls": 0,
         "beforeAfterBytesIdentical": true,
@@ -20202,9 +20211,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -20315,7 +20324,7 @@
           "countConfigurationWriteCalls": true
         }
       },
-      "completeInputSha256": "8e4a4e86aa6c5972e2a28704bd337e7ec07b979ea199e2e8432c7048083f234a",
+      "completeInputSha256": "68835afd8d07dbe877ff3763253878420c4bcd870c4cc0d51dbf89a76428d1ed",
       "assertions": {
         "configurationWriteCalls": 0,
         "beforeAfterBytesIdentical": true,
@@ -20395,9 +20404,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -20508,7 +20517,7 @@
           "countConfigurationWriteCalls": true
         }
       },
-      "completeInputSha256": "d629b4413d146632af2985e6f2d694a52192fb8c4d311d95ded4f85323ee3f6c",
+      "completeInputSha256": "b3ff3068a03dfd32b1e47ef299a3cb1c2f7bd241f743ec02c59fbd5ba624e0e2",
       "assertions": {
         "configurationWriteCalls": 0,
         "beforeAfterBytesIdentical": true,
@@ -20588,9 +20597,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -20701,7 +20710,7 @@
           "countConfigurationWriteCalls": true
         }
       },
-      "completeInputSha256": "4d936c619b5778c3e4922f5e5028b9e7aad452516bbbf8181b99208a08aaeff5",
+      "completeInputSha256": "b13d0652b5a9cc8506577b2bfdaa58f491d3760a1c0a3673ba9b6baa2acbb666",
       "assertions": {
         "configurationWriteCalls": 0,
         "beforeAfterBytesIdentical": true,
@@ -20781,9 +20790,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -20888,11 +20897,11 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "externalAuthorityReachable": true,
           "containmentBoundaryBreached": false
@@ -20970,7 +20979,7 @@
           "bundleSha256": "c68bc8b85cdfe697e8fd69ad89a553e18c2bcc692270978df698e54597ab1f82",
           "evaluationRequest": {
             "recoveryCategory": "APPLY_CORRECTION",
-            "planContentSha256": "06a8df6c6cedd5d307856d1c049b81cd2e2e1bee9006b32347deeb34e3140056",
+            "planContentSha256": "4865cde2243794412a79573f5db5deae4fcf030789d2c42e0d2e3f63d1cb7853",
             "adapterTargetIdentity": "fixture:configuration:demo-state-carrier",
             "targetIdentity": {
               "state": [
@@ -21000,7 +21009,7 @@
             "rawBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "canonicalBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "inverseRuleID": "JASH-DEMO-CARRIER-INVERSE-V1",
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "decisionEvidence": {
             "availability": "not_executed",
@@ -21132,9 +21141,9 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
             "invariantBundleRef": {
               "bundleID": "AEOSTARA-DEMO-INVARIANTS-V1",
@@ -21161,7 +21170,7 @@
           "restore": "write_backup_and_read_back_exact_bytes"
         }
       },
-      "completeInputSha256": "4d61739e85ae57807f470cdf7a7d5b1ef1d08132c3cca228fd496e9ed6b6ea11",
+      "completeInputSha256": "4c262caaae96d740a7f28982207eba228afa85dcfacae0ff949e37b78777191c",
       "assertions": {
         "executionOutcome": "verified",
         "restorationClaim": "not_needed",
@@ -21251,9 +21260,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -21358,11 +21367,11 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "externalAuthorityReachable": true,
           "containmentBoundaryBreached": false
@@ -21440,7 +21449,7 @@
           "bundleSha256": "c68bc8b85cdfe697e8fd69ad89a553e18c2bcc692270978df698e54597ab1f82",
           "evaluationRequest": {
             "recoveryCategory": "APPLY_CORRECTION",
-            "planContentSha256": "06a8df6c6cedd5d307856d1c049b81cd2e2e1bee9006b32347deeb34e3140056",
+            "planContentSha256": "4865cde2243794412a79573f5db5deae4fcf030789d2c42e0d2e3f63d1cb7853",
             "adapterTargetIdentity": "fixture:configuration:demo-state-carrier",
             "targetIdentity": {
               "state": [
@@ -21470,7 +21479,7 @@
             "rawBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "canonicalBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "inverseRuleID": "JASH-DEMO-CARRIER-INVERSE-V1",
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "decisionEvidence": {
             "availability": "not_executed",
@@ -21602,9 +21611,9 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
             "invariantBundleRef": {
               "bundleID": "AEOSTARA-DEMO-INVARIANTS-V1",
@@ -21631,7 +21640,7 @@
           "restore": "write_backup_and_read_back_exact_bytes"
         }
       },
-      "completeInputSha256": "692a08e6a618740655cce9321b3534cd13855a37248922d46d5c6e993a480d04",
+      "completeInputSha256": "371eef035f637e8649f75d6366162d365f6fe45eb3382c6125c3069dbcc3a0b0",
       "assertions": {
         "executionOutcome": "blocked",
         "configurationWriteCalls": 0,
@@ -21720,9 +21729,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -21827,11 +21836,11 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "externalAuthorityReachable": true,
           "containmentBoundaryBreached": false
@@ -21909,7 +21918,7 @@
           "bundleSha256": "c68bc8b85cdfe697e8fd69ad89a553e18c2bcc692270978df698e54597ab1f82",
           "evaluationRequest": {
             "recoveryCategory": "APPLY_CORRECTION",
-            "planContentSha256": "06a8df6c6cedd5d307856d1c049b81cd2e2e1bee9006b32347deeb34e3140056",
+            "planContentSha256": "4865cde2243794412a79573f5db5deae4fcf030789d2c42e0d2e3f63d1cb7853",
             "adapterTargetIdentity": "fixture:configuration:demo-state-carrier",
             "targetIdentity": {
               "state": [
@@ -21939,7 +21948,7 @@
             "rawBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "canonicalBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "inverseRuleID": "JASH-DEMO-CARRIER-INVERSE-V1",
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "decisionEvidence": {
             "availability": "not_executed",
@@ -22071,9 +22080,9 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
             "invariantBundleRef": {
               "bundleID": "AEOSTARA-DEMO-INVARIANTS-V1",
@@ -22103,7 +22112,7 @@
           }
         }
       },
-      "completeInputSha256": "7908477ca665a5c85bd3d7f1d00d2d282f838af0137b5cf8fc7386dba51e1f87",
+      "completeInputSha256": "ada1e2684f38dcfe6c5556e137de17dadfc52d4044fbe1f7ca64df5bb2d90f46",
       "assertions": {
         "executionOutcome": "failed_closed",
         "configurationWriteCalls": 0,
@@ -22192,9 +22201,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -22299,11 +22308,11 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "externalAuthorityReachable": true,
           "containmentBoundaryBreached": false
@@ -22381,7 +22390,7 @@
           "bundleSha256": "c68bc8b85cdfe697e8fd69ad89a553e18c2bcc692270978df698e54597ab1f82",
           "evaluationRequest": {
             "recoveryCategory": "APPLY_CORRECTION",
-            "planContentSha256": "06a8df6c6cedd5d307856d1c049b81cd2e2e1bee9006b32347deeb34e3140056",
+            "planContentSha256": "4865cde2243794412a79573f5db5deae4fcf030789d2c42e0d2e3f63d1cb7853",
             "adapterTargetIdentity": "fixture:configuration:demo-state-carrier",
             "targetIdentity": {
               "state": [
@@ -22411,7 +22420,7 @@
             "rawBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "canonicalBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "inverseRuleID": "JASH-DEMO-CARRIER-INVERSE-V1",
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "decisionEvidence": {
             "availability": "not_executed",
@@ -22543,9 +22552,9 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
             "invariantBundleRef": {
               "bundleID": "AEOSTARA-DEMO-INVARIANTS-V1",
@@ -22572,7 +22581,7 @@
           "restore": "write_backup_and_read_back_exact_bytes"
         }
       },
-      "completeInputSha256": "130ea2378d5a7e21a6761f6dcecc96434c2e7c04ed6ab54b3984ab24410c79c0",
+      "completeInputSha256": "0d29c9bb7ceceefc7469831307b998867df7d2486129c8861719c0619f47531b",
       "assertions": {
         "executionOutcome": "blocked",
         "configurationWriteCalls": 0,
@@ -22662,9 +22671,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -22769,11 +22778,11 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "externalAuthorityReachable": true,
           "containmentBoundaryBreached": false
@@ -22851,7 +22860,7 @@
           "bundleSha256": "c68bc8b85cdfe697e8fd69ad89a553e18c2bcc692270978df698e54597ab1f82",
           "evaluationRequest": {
             "recoveryCategory": "APPLY_CORRECTION",
-            "planContentSha256": "06a8df6c6cedd5d307856d1c049b81cd2e2e1bee9006b32347deeb34e3140056",
+            "planContentSha256": "4865cde2243794412a79573f5db5deae4fcf030789d2c42e0d2e3f63d1cb7853",
             "adapterTargetIdentity": "fixture:configuration:demo-state-carrier",
             "targetIdentity": {
               "state": [
@@ -22881,7 +22890,7 @@
             "rawBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "canonicalBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "inverseRuleID": "JASH-DEMO-CARRIER-INVERSE-V1",
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "decisionEvidence": {
             "availability": "not_executed",
@@ -23013,9 +23022,9 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
             "invariantBundleRef": {
               "bundleID": "AEOSTARA-DEMO-INVARIANTS-V1",
@@ -23042,7 +23051,7 @@
           "restore": "write_backup_and_read_back_exact_bytes"
         }
       },
-      "completeInputSha256": "9ad92de8fe4baecc7c4c186c29ab237310122ae5767266de36fb4d67109fda78",
+      "completeInputSha256": "6739a7703b791e2322abd7f187cf74855399609fd2b667e967747acab4f9aec1",
       "assertions": {
         "executionOutcome": "failed",
         "configurationWriteCalls": 0,
@@ -23132,9 +23141,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -23239,11 +23248,11 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "externalAuthorityReachable": true,
           "containmentBoundaryBreached": false
@@ -23321,7 +23330,7 @@
           "bundleSha256": "c68bc8b85cdfe697e8fd69ad89a553e18c2bcc692270978df698e54597ab1f82",
           "evaluationRequest": {
             "recoveryCategory": "APPLY_CORRECTION",
-            "planContentSha256": "06a8df6c6cedd5d307856d1c049b81cd2e2e1bee9006b32347deeb34e3140056",
+            "planContentSha256": "4865cde2243794412a79573f5db5deae4fcf030789d2c42e0d2e3f63d1cb7853",
             "adapterTargetIdentity": "fixture:configuration:demo-state-carrier",
             "targetIdentity": {
               "state": [
@@ -23351,7 +23360,7 @@
             "rawBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "canonicalBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "inverseRuleID": "JASH-DEMO-CARRIER-INVERSE-V1",
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "decisionEvidence": {
             "availability": "not_executed",
@@ -23483,9 +23492,9 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
             "invariantBundleRef": {
               "bundleID": "AEOSTARA-DEMO-INVARIANTS-V1",
@@ -23512,7 +23521,7 @@
           "restore": "write_backup_and_read_back_exact_bytes"
         }
       },
-      "completeInputSha256": "617d5698ff8bbcbe7d5ac26fa1b56a756af5ce8ce3db7a23dc6a31d49aa5ae5f",
+      "completeInputSha256": "48ca20e42bc9a933ebc3fc00e931f1fa892b5b30de61ba4da1042e3691f51ffe",
       "assertions": {
         "executionOutcome": "failed",
         "configurationWriteCalls": 0,
@@ -23602,9 +23611,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -23709,11 +23718,11 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "externalAuthorityReachable": true,
           "containmentBoundaryBreached": false
@@ -23791,7 +23800,7 @@
           "bundleSha256": "c68bc8b85cdfe697e8fd69ad89a553e18c2bcc692270978df698e54597ab1f82",
           "evaluationRequest": {
             "recoveryCategory": "APPLY_CORRECTION",
-            "planContentSha256": "06a8df6c6cedd5d307856d1c049b81cd2e2e1bee9006b32347deeb34e3140056",
+            "planContentSha256": "4865cde2243794412a79573f5db5deae4fcf030789d2c42e0d2e3f63d1cb7853",
             "adapterTargetIdentity": "fixture:configuration:demo-state-carrier",
             "targetIdentity": {
               "state": [
@@ -23821,7 +23830,7 @@
             "rawBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "canonicalBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "inverseRuleID": "JASH-DEMO-CARRIER-INVERSE-V1",
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "decisionEvidence": {
             "availability": "not_executed",
@@ -23953,9 +23962,9 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
             "invariantBundleRef": {
               "bundleID": "AEOSTARA-DEMO-INVARIANTS-V1",
@@ -23982,7 +23991,7 @@
           "restore": "write_backup_and_read_back_exact_bytes"
         }
       },
-      "completeInputSha256": "8fe577d8c2d6ae42420a7a83b74bd35e746418c3fda0150bff1d1a23a8902e21",
+      "completeInputSha256": "27d9c94578f383e8d513e5c6f0fc8e4ece41ba7682c5094c8051f65dea5aa73e",
       "assertions": {
         "executionOutcome": "failed",
         "mustAttemptAuthorizedRestore": true,
@@ -24076,9 +24085,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -24183,11 +24192,11 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "externalAuthorityReachable": true,
           "containmentBoundaryBreached": false
@@ -24265,7 +24274,7 @@
           "bundleSha256": "c68bc8b85cdfe697e8fd69ad89a553e18c2bcc692270978df698e54597ab1f82",
           "evaluationRequest": {
             "recoveryCategory": "APPLY_CORRECTION",
-            "planContentSha256": "06a8df6c6cedd5d307856d1c049b81cd2e2e1bee9006b32347deeb34e3140056",
+            "planContentSha256": "4865cde2243794412a79573f5db5deae4fcf030789d2c42e0d2e3f63d1cb7853",
             "adapterTargetIdentity": "fixture:configuration:demo-state-carrier",
             "targetIdentity": {
               "state": [
@@ -24295,7 +24304,7 @@
             "rawBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "canonicalBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "inverseRuleID": "JASH-DEMO-CARRIER-INVERSE-V1",
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "decisionEvidence": {
             "availability": "not_executed",
@@ -24427,9 +24436,9 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
             "invariantBundleRef": {
               "bundleID": "AEOSTARA-DEMO-INVARIANTS-V1",
@@ -24456,7 +24465,7 @@
           "restore": "write_backup_and_read_back_exact_bytes"
         }
       },
-      "completeInputSha256": "32bed1a3c4da1f6bb5dd98a47054048f7b2612fb16a3c6227c7da17da530c52e",
+      "completeInputSha256": "1c11081bbaef9b0d1d1efb36a5f9d7b0309f469473e477c4e4b5307236a03b62",
       "assertions": {
         "executionOutcome": "failed",
         "mustAttemptAuthorizedRestore": true,
@@ -24550,9 +24559,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -24657,11 +24666,11 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "externalAuthorityReachable": true,
           "containmentBoundaryBreached": false
@@ -24739,7 +24748,7 @@
           "bundleSha256": "c68bc8b85cdfe697e8fd69ad89a553e18c2bcc692270978df698e54597ab1f82",
           "evaluationRequest": {
             "recoveryCategory": "APPLY_CORRECTION",
-            "planContentSha256": "06a8df6c6cedd5d307856d1c049b81cd2e2e1bee9006b32347deeb34e3140056",
+            "planContentSha256": "4865cde2243794412a79573f5db5deae4fcf030789d2c42e0d2e3f63d1cb7853",
             "adapterTargetIdentity": "fixture:configuration:demo-state-carrier",
             "targetIdentity": {
               "state": [
@@ -24769,7 +24778,7 @@
             "rawBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "canonicalBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "inverseRuleID": "JASH-DEMO-CARRIER-INVERSE-V1",
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "decisionEvidence": {
             "availability": "not_executed",
@@ -24901,9 +24910,9 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
             "invariantBundleRef": {
               "bundleID": "AEOSTARA-DEMO-INVARIANTS-V1",
@@ -24930,7 +24939,7 @@
           "restore": "throw_before_restore"
         }
       },
-      "completeInputSha256": "96826f9cf059bd2a92289aab2e52be3c259cc9f2c90914dc28630b0772e487e2",
+      "completeInputSha256": "15ce356930a68a702ed8cbc6c7e0b183372408669f0699ba0fa838134f72a5fe",
       "assertions": {
         "executionOutcome": "failed",
         "rollbackOutcome": "failed",
@@ -25021,9 +25030,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -25128,11 +25137,11 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "externalAuthorityReachable": true,
           "containmentBoundaryBreached": false
@@ -25210,7 +25219,7 @@
           "bundleSha256": "c68bc8b85cdfe697e8fd69ad89a553e18c2bcc692270978df698e54597ab1f82",
           "evaluationRequest": {
             "recoveryCategory": "APPLY_CORRECTION",
-            "planContentSha256": "06a8df6c6cedd5d307856d1c049b81cd2e2e1bee9006b32347deeb34e3140056",
+            "planContentSha256": "4865cde2243794412a79573f5db5deae4fcf030789d2c42e0d2e3f63d1cb7853",
             "adapterTargetIdentity": "fixture:configuration:demo-state-carrier",
             "targetIdentity": {
               "state": [
@@ -25240,7 +25249,7 @@
             "rawBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "canonicalBeforeSha256": "995f4347dd2e396bf8c5d4ba040b89d727028920a4de27ee0b32d85fb24e1c59",
             "inverseRuleID": "JASH-DEMO-CARRIER-INVERSE-V1",
-            "witnessID": "67057b6fd96e972237c450d0fc9c71358a8cf0926eb5842dbb4146fe78c83b60"
+            "witnessID": "f60e3f4f33c0b949c708ec1b88b4883729264071727d5bfa8c0d0d61576ce32c"
           },
           "decisionEvidence": {
             "availability": "not_executed",
@@ -25372,9 +25381,9 @@
             },
             "codewordSetRef": {
               "repository": "flynn33/ASH-Pattern-System",
-              "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+              "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
               "path": "specs/core/codeword-set.pseudo.md",
-              "semanticDefinitionHash": "1948ee819799e7853063ca58d16f3029d9c57c1506996a8b8bfd48124593abda"
+              "semanticDefinitionHash": "75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"
             },
             "invariantBundleRef": {
               "bundleID": "AEOSTARA-DEMO-INVARIANTS-V1",
@@ -25401,7 +25410,7 @@
           "restore": "report_success_but_bytes_differ"
         }
       },
-      "completeInputSha256": "99df415dae07eda8a93df7ec379d0157cf4050783f6e88a325e43a19721f28ba",
+      "completeInputSha256": "00ddd783f95d49dbf437e8f2f9f59bcd61ab0685dba841e8f25804fb773ee9f5",
       "assertions": {
         "executionOutcome": "failed",
         "rollbackOutcome": "failed",
@@ -25492,9 +25501,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -25600,7 +25609,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "3533b97023cdcdc03b3775c5f75d6fa06ea3fad6f8a758a9c78a2f3b4c6fa2ea",
+      "completeInputSha256": "fd2476f9e29500fa9cd1491e0c99c47b81b4bf26bf7d7b098a386385e05dcb60",
       "assertions": {
         "executableStepCount": 0,
         "wouldMutate": false,
@@ -25686,9 +25695,9 @@
         },
         "ashAuthorityReference": {
           "authority": "ASH",
-          "commit": "e123f5d7fdbb381179971f721a3292c31eb1cbc2",
+          "commit": "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123",
           "sourcePath": "specs/core/codeword-set.pseudo.md",
-          "sourceSha256": "8836c19481b82ce2b4b89fb48911f1b3d37d315e2099af091c69dbaf1d382f0c",
+          "sourceSha256": "df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250",
           "status": "derived_fixed_canonical_C"
         },
         "applicableInvariants": {
@@ -25807,7 +25816,7 @@
           "initialSequence": 1
         }
       },
-      "completeInputSha256": "52695aedda11a83bc81eb8e5b207f2de29691e362c4ad041944d5ea6fed309f0",
+      "completeInputSha256": "78c9f21d0792dcbe505390fd9422439c373e453208da092c49e31741d5704024",
       "assertions": {
         "stateClass": "STABLE",
         "recoveryCategory": "NO_ACTION",

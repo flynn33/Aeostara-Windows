@@ -100,14 +100,14 @@ Json operationFailureJson(const OperationFailure& value) {
 }
 namespace {
 constexpr const char* contractHash = "98539d83ad6199cecc26eb7b9fcb92993073a2e511ebf70191330cd46ba35dc7";
-constexpr const char* ashPin = "e123f5d7fdbb381179971f721a3292c31eb1cbc2";
+constexpr const char* ashPin = "72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123";
 Json selectFields(const Json& document, std::initializer_list<const char*> fields) {
     Json result = Json::object();
     for (auto field : fields) result[field] = document.at(field);
     return result;
 }
 DiagnosticBundle actualDiagnostic(const std::string& summary, const Json& evidence, const std::string& stage, const std::string& disposition, const char* ruleID, const char* family, const char* sourcePath, const Json* prior = nullptr, const std::string& kind = "STATE_VALIDITY") {
-    const auto source = std::string("https://github.com/flynn33/ASH-Pattern-System/blob/e123f5d7fdbb381179971f721a3292c31eb1cbc2/") + sourcePath;
+    const auto source = std::string("https://github.com/flynn33/ASH-Pattern-System/blob/72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123/") + sourcePath;
     AshDiagnosticContext context{kind, stage, disposition, "semantic-evidence-" + sha256(evidence.dump()), {summary, "Result derives from actual source-bound inputs; unavailable evidence is retained as unavailable"}};
     return makeAshDiagnosticBundle(context, disposition == "BLOCKED" ? "ERROR" : "INFO", summary, evidence, Json::array({Json{{"ruleID", ruleID}, {"ruleFamily", family}, {"sourceReference", source}}}), {source}, prior);
 }
@@ -142,19 +142,28 @@ AshState stringState(const std::string& text) {
     return result;
 }
 Json canonicalDefinition() {
-    Json result = Json::object(); result["coordinateOrder"] = Json::array(); result["members"] = Json::array();
-    for (unsigned i = 0; i < 9; ++i) result["coordinateOrder"].array_items().push_back("b" + std::to_string(i));
-    for (const auto& state : canonicalCodewords()) {
-        std::string word; for (auto bit : state) word.push_back(static_cast<char>('0' + bit));
-        result["members"].array_items().push_back(word);
-    }
+    Json result = Json::array();
+    for (const auto& state : canonicalCodewords()) result.push_back(stateJson(state));
     return result;
 }
-void checkSnapshot(const Json& snapshot) {
+void checkSnapshot(const Json& snapshot, bool claims = false) {
     const auto raw = snapshot.at("rawUtf8").get<std::string>();
     if (snapshot.at("sourceName").get<std::string>().empty() || snapshot.at("revision").get<std::string>().empty()) throw std::invalid_argument("Snapshot identity absent");
     const auto parsed = Json::parse(raw);
     if (parsed != snapshot.at("document")) throw std::invalid_argument("Snapshot raw bytes differ from document");
+    // Numeric equality is canonical across JSON spellings. Preserve the
+    // integer-token requirement specifically for source-bound observations.
+    const auto& name = snapshot.at("sourceName");
+    if (name == Json("observed") || (claims && name == Json("claims"))) {
+        for (unsigned i = 0; i < 9; ++i) {
+            const auto pointer = name == Json("observed") ? "/state_vector/" + std::to_string(i)
+                                                          : "/claims/" + std::to_string(i) + "/value";
+            const auto* rawBit = parsed.resolve_pointer(pointer);
+            const auto* bit = snapshot.at("document").resolve_pointer(pointer);
+            if (rawBit && bit && rawBit->is_integer_token() != bit->is_integer_token())
+                throw std::invalid_argument("Source coordinate token differs from captured bytes");
+        }
+    }
     if (sha256(raw) != snapshot.at("rawByteSha256").get<std::string>()) throw std::invalid_argument("Snapshot raw hash mismatch");
     if (sha256(parsed.dump()) != snapshot.at("proposedCanonicalSha256").get<std::string>()) throw std::invalid_argument("Snapshot canonical hash mismatch");
 }
@@ -168,7 +177,7 @@ Json snapshotEvidence(const Json& snapshot, const std::string& pointer, const Js
     return evidence;
 }
 unsigned char binary(const Json& value) {
-    if (!value.is_number() || (value != Json(0) && value != Json(1))) throw std::invalid_argument("Expected exact numeric binary coordinate");
+    if (!value.is_integer_token() || (value != Json(0) && value != Json(1))) throw std::invalid_argument("Expected integer binary coordinate");
     return static_cast<unsigned char>(value == Json(1) ? 1 : 0);
 }
 int statusRank(MappingStatus status) {
@@ -237,7 +246,19 @@ std::string hashCompleteSemanticInput(const Json& input) { const auto regions = 
 std::string hashCapturedSnapshot(const Json& snapshot) { return hashStream([&](const auto& consume) { snapshot.canonical_sources({{"/document", "/rawUtf8"}}, consume); }); }
 void validateCompleteSemanticInput(const Json& input) { input.canonical_sources(sourceRegions(input), [](std::string_view) {}); }
 const std::array<AshState, 16>& canonicalCodewords() {
-    static const std::array<AshState, 16> words{stringState("000000000"), stringState("000011110"), stringState("001100110"), stringState("001111000"), stringState("010101010"), stringState("010110100"), stringState("011001100"), stringState("011010010"), stringState("100101100"), stringState("100110010"), stringState("101001010"), stringState("101010100"), stringState("110000110"), stringState("110011000"), stringState("111100000"), stringState("111111110")};
+    // Ordered ASH-Model 1.1.0 span. b0 is the most significant bit,
+    // b7 is invariant, and b8 is active. The rank is not the message.
+    static const auto words = [] {
+        std::array<AshState, 16> table{};
+        std::size_t count = 1;
+        for (const auto* signature : {"111100000", "110011000", "101010100", "100110001"}) {
+            const auto generator = stringState(signature);
+            for (std::size_t i = 0; i < count; ++i) table[count + i] = xorState(table[i], generator);
+            count *= 2;
+        }
+        std::sort(table.begin(), table.end());
+        return table;
+    }();
     return words;
 }
 Json stateJson(const AshState& state) { Json result = Json::array(); for (auto bit : state) { if (bit > 1) throw std::invalid_argument("Malformed state coordinate"); result.array_items().emplace_back(static_cast<int>(bit)); } return result; }
@@ -248,23 +269,25 @@ AshState parseAshState(const Json& value) {
 }
 std::string to_string(MappingStatus value) { switch (value) { case MappingStatus::Mapped: return "MAPPED"; case MappingStatus::Ambiguous: return "AMBIGUOUS"; case MappingStatus::Blocked: return "BLOCKED"; case MappingStatus::Failed: return "FAILED"; } throw std::invalid_argument("Invalid status"); }
 std::string to_string(SystemClass value) { switch (value) { case SystemClass::Stable: return "STABLE"; case SystemClass::Unstable: return "UNSTABLE"; case SystemClass::Correctable: return "CORRECTABLE"; case SystemClass::Degraded: return "DEGRADED"; case SystemClass::Contained: return "CONTAINED"; case SystemClass::Failed: return "FAILED"; case SystemClass::SafeHalt: return "SAFE_HALT"; } throw std::invalid_argument("Invalid class"); }
-std::string to_string(RecoveryCategory value) { switch (value) { case RecoveryCategory::NoAction: return "NO_ACTION"; case RecoveryCategory::NormalizeState: return "NORMALIZE_STATE"; case RecoveryCategory::ApplyCorrection: return "APPLY_CORRECTION"; case RecoveryCategory::FallbackRequired: return "FALLBACK_REQUIRED"; case RecoveryCategory::ContainmentRequired: return "CONTAINMENT_REQUIRED"; case RecoveryCategory::EscalationRequired: return "ESCALATION_REQUIRED"; case RecoveryCategory::TerminalNoRecovery: return "TERMINAL_NO_RECOVERY"; } throw std::invalid_argument("Invalid recovery category"); }
-RecoveryCategory recoveryForClass(SystemClass value) { switch (value) { case SystemClass::Stable: return RecoveryCategory::NoAction; case SystemClass::Unstable: return RecoveryCategory::NormalizeState; case SystemClass::Correctable: return RecoveryCategory::ApplyCorrection; case SystemClass::Degraded: return RecoveryCategory::FallbackRequired; case SystemClass::Contained: return RecoveryCategory::ContainmentRequired; case SystemClass::Failed: return RecoveryCategory::EscalationRequired; case SystemClass::SafeHalt: return RecoveryCategory::TerminalNoRecovery; } throw std::invalid_argument("Invalid class"); }
+std::string to_string(RecoveryCategory value) { switch (value) { case RecoveryCategory::NoAction: return "NO_ACTION"; case RecoveryCategory::TargetResolutionRequired: return "TARGET_RESOLUTION_REQUIRED"; case RecoveryCategory::ApplyCorrection: return "APPLY_CORRECTION"; case RecoveryCategory::FallbackRequired: return "FALLBACK_REQUIRED"; case RecoveryCategory::ContainmentActive: return "CONTAINMENT_ACTIVE"; case RecoveryCategory::ExternalEscalationRequired: return "EXTERNAL_ESCALATION_REQUIRED"; case RecoveryCategory::TerminalNoRecovery: return "TERMINAL_NO_RECOVERY"; } throw std::invalid_argument("Invalid recovery category"); }
+RecoveryCategory recoveryForClass(SystemClass value) { switch (value) { case SystemClass::Stable: return RecoveryCategory::NoAction; case SystemClass::Unstable: return RecoveryCategory::TargetResolutionRequired; case SystemClass::Correctable: return RecoveryCategory::ApplyCorrection; case SystemClass::Degraded: return RecoveryCategory::FallbackRequired; case SystemClass::Contained: return RecoveryCategory::ContainmentActive; case SystemClass::Failed: return RecoveryCategory::ExternalEscalationRequired; case SystemClass::SafeHalt: return RecoveryCategory::TerminalNoRecovery; } throw std::invalid_argument("Invalid class"); }
 RecoveryCategory blockedRecoveryTransition(RecoveryCategory current, std::string_view condition) {
     if (current == RecoveryCategory::TerminalNoRecovery) return current;
-    if (current == RecoveryCategory::NormalizeState && condition == "normalization_path_not_computable") return RecoveryCategory::ContainmentRequired;
-    if (current == RecoveryCategory::ApplyCorrection && condition == "correction_path_not_computable") return RecoveryCategory::FallbackRequired;
-    if (current == RecoveryCategory::FallbackRequired && (condition == "fallback_registry_missing" || condition == "no_valid_fallback_candidates")) return RecoveryCategory::ContainmentRequired;
-    if (current == RecoveryCategory::ContainmentRequired && condition == "containment_boundary_breached") return RecoveryCategory::TerminalNoRecovery;
-    if (current == RecoveryCategory::EscalationRequired && condition == "external_authority_unreachable") return RecoveryCategory::TerminalNoRecovery;
+    if (current == RecoveryCategory::TargetResolutionRequired && condition == "target_unresolved") return current;
+    if (current == RecoveryCategory::ApplyCorrection && (condition == "correction_path_not_computable" || condition == "RECOVERY_FAILED")) return RecoveryCategory::FallbackRequired;
+    if (current == RecoveryCategory::FallbackRequired && (condition == "fallback_registry_missing" || condition == "no_valid_fallback_candidates")) return RecoveryCategory::ContainmentActive;
+    if (current == RecoveryCategory::ContainmentActive && condition == "containment_boundary_breached") return RecoveryCategory::TerminalNoRecovery;
+    if (current == RecoveryCategory::ExternalEscalationRequired && condition == "external_authority_unreachable") return RecoveryCategory::TerminalNoRecovery;
     throw std::invalid_argument("Condition does not authorize this recovery transition");
 }
 SystemClass classifySystemState(const StateDiagnostic& diagnostic, bool safeHalt, bool contained, bool correctionPathKnown, bool fallbackAvailable) {
     for (auto bit : diagnostic.state) if (bit > 1) throw std::invalid_argument("Malformed classifier state");
-    if (safeHalt) return SystemClass::SafeHalt; if (contained) return SystemClass::Contained;
+    (void)fallbackAvailable; // Unavailable fallback requires escalation, not a fabricated FAILED runtime mode.
+    if (safeHalt && contained) throw std::invalid_argument("Conflicting runtime modes");
+    if (safeHalt) return SystemClass::SafeHalt;
+    if (contained) return SystemClass::Contained;
     if (diagnostic.admissibility == "VALID" && diagnostic.normalizationStatus == "ALREADY_VALID") return SystemClass::Stable;
-    if (diagnostic.admissibility == "TRANSFORMATION_COMPATIBLE" && diagnostic.normalizationStatus == "NORMALIZABLE") return correctionPathKnown ? SystemClass::Correctable : SystemClass::Unstable;
-    if (diagnostic.admissibility == "TRANSFORMATION_INCOMPATIBLE") return fallbackAvailable ? SystemClass::Degraded : SystemClass::Failed;
+    if (diagnostic.admissibility == "TRANSFORMATION_COMPATIBLE" && diagnostic.normalizationStatus == "NORMALIZABLE") return (diagnostic.reachableCount == 1 || correctionPathKnown) ? SystemClass::Correctable : SystemClass::Unstable;
     return SystemClass::Degraded;
 }
 SemanticEnvironment::SemanticEnvironment(std::string profileBytes, std::string catalogBytes, std::string registryBytes, std::string sourceAuthorityBytes)
@@ -277,6 +300,8 @@ SemanticEnvironment::SemanticEnvironment(std::string profileBytes, std::string c
     profileRef_["semanticDefinitionHash"] = sha256(selectFields(profile_, {"profileID", "revision", "canonicalizationRuleID", "evaluatorID", "recognizedValidCatalogID", "acceptedCarrierShape", "dimensions", "mutationScope", "inverseRuleID"}).dump());
     catalogRef_ = selectFields(catalog_, {"catalogID", "revision"}); catalogRef_["semanticDefinitionHash"] = sha256(selectFields(catalog_, {"catalogID", "revision", "states"}).dump());
     codewordRef_ = Json::object(); codewordRef_["repository"] = "flynn33/ASH-Pattern-System"; codewordRef_["commit"] = ashPin; codewordRef_["path"] = "specs/core/codeword-set.pseudo.md"; codewordRef_["semanticDefinitionHash"] = sha256(canonicalDefinition().dump());
+    if (codewordRef_.at("semanticDefinitionHash") != Json("75e5d01a2a6909c36295a08733c2a89feb6dfd76944a75e3ec70fdbd20c6de65"))
+        throw std::logic_error("Unexpected APS codeword table");
     sourceAuthorityRef_ = selectFields(sourceAuthority_, {"authorityID", "revision"}); sourceAuthorityRef_["semanticDefinitionHash"] = sha256(selectFields(sourceAuthority_, {"authorityID", "revision", "allowedSourceNames", "allowedEvidenceKinds", "provenanceRuleID"}).dump());
 }
 SemanticEnvironment SemanticEnvironment::adoptedDirect() { return {adoptedDirectBytes, adoptedCatalogBytes, adoptedRegistryBytes, adoptedAuthorityBytes}; }
@@ -287,7 +312,11 @@ OperationAttempt<Projection> SemanticEnvironment::project(const Json& input) con
     try {
         for (const char* field : {"observedSnapshot", "desiredSnapshot", "mappingProfile", "canonicalizationReference", "ashAuthorityReference", "applicableInvariants", "evidenceSnapshots", "evidenceReferenceManifest", "lifecycleContext", "registryReferences", "policyContext", "selectedTargetReference", "realizationRuleReference", "executionContext", "diagnosticContext", "auditContext"}) if (!input.contains(field)) return fault("PROJECT", "BLOCKED", std::string("Missing complete semantic input: ") + field);
         if (input.at("canonicalizationReference").at("ruleID") != Json("JASH-CANON-EXACT-DECIMAL-V1") || input.at("canonicalizationReference").at("contractReference").at("sha256") != Json(contractHash)) throw std::invalid_argument("Canonicalization authority mismatch");
-        if (input.at("ashAuthorityReference").at("commit") != Json(ashPin)) throw std::invalid_argument("ASH pin mismatch");
+        const auto& authority = input.at("ashAuthorityReference");
+        if (authority.at("authority") != Json("ASH") || authority.at("commit") != Json(ashPin) ||
+            authority.at("sourcePath") != codewordRef_.at("path") ||
+            authority.at("sourceSha256") != Json("df616a08b69bbc74ac49cb6daaeb9aa06c17074b6bbe65b5fa9078f434653250"))
+            throw std::invalid_argument("ASH pin mismatch");
         checkReference(input.at("mappingProfile"), profile_, "profileID", profileRawHash_);
         checkReference(input.at("registryReferences").at("recognizedValidStates"), catalog_, "catalogID", catalogRawHash_);
         checkReference(input.at("registryReferences").at("fallback"), registry_, "registryID", registryRawHash_);
@@ -301,10 +330,13 @@ OperationAttempt<Projection> SemanticEnvironment::project(const Json& input) con
         };
         account(input.at("observedSnapshot")); account(input.at("desiredSnapshot"));
         for (const auto& source : evidenceSources.array_items()) account(source);
+        if (input.at("observedSnapshot").at("sourceName") != Json("observed") ||
+            input.at("desiredSnapshot").at("sourceName") != Json("desired"))
+            throw std::invalid_argument("Captured snapshot role mismatch");
         checkSnapshot(input.at("observedSnapshot")); checkSnapshot(input.at("desiredSnapshot"));
         std::map<std::string, const Json*> snapshots; snapshots.emplace("observed", &input.at("observedSnapshot")); snapshots.emplace("desired", &input.at("desiredSnapshot"));
         for (const auto& snapshot : input.at("evidenceSnapshots").array_items()) {
-            checkSnapshot(snapshot); auto name = snapshot.at("sourceName").get<std::string>();
+            checkSnapshot(snapshot, profile_.at("profileID") == Json("AEOSTARA-DEMO-DIRECT-BINARY-CLAIMS-V1")); auto name = snapshot.at("sourceName").get<std::string>();
             if (!snapshots.emplace(name, &snapshot).second) throw std::invalid_argument("Duplicate immutable source name");
         }
         if (!profile_.at("dimensions").is_array() || profile_.at("dimensions").size() != 9) throw std::invalid_argument("Profile must define exactly nine dimensions");
@@ -371,8 +403,12 @@ OperationAttempt<Projection> SemanticEnvironment::project(const Json& input) con
 StateDiagnostic SemanticEnvironment::diagnose(const AshState& state) const {
     for (auto bit : state) if (bit > 1) throw std::invalid_argument("Malformed ASH state");
     StateDiagnostic result; result.state = state; result.ruleIDs = {"ASH-STATE-STRUCTURE-001", "ASH-CODEWORD-STRUCTURE-001", "ASH-ADMISSIBILITY-CLASSIFICATION-001", "ASH-STATE-VALIDITY-001"};
-    bool reachesValid = false;
-    for (const auto& codeword : canonicalCodewords()) { auto candidate = xorState(state, codeword); result.orbit.push_back(candidate); reachesValid = reachesValid || hasState(catalog_, candidate); }
+    for (const auto& codeword : canonicalCodewords()) {
+        const auto candidate = xorState(state, codeword);
+        result.orbit.push_back(candidate);
+        if (hasState(catalog_, candidate)) ++result.reachableCount;
+    }
+    const bool reachesValid = result.reachableCount != 0;
     result.valid = hasState(catalog_, state);
     result.admissibility = result.valid ? "VALID" : reachesValid ? "TRANSFORMATION_COMPATIBLE" : "TRANSFORMATION_INCOMPATIBLE";
     result.transformationCompatibility = result.valid || reachesValid ? "COMPATIBLE" : "INCOMPATIBLE";
@@ -386,7 +422,11 @@ OperationAttempt<SemanticAnalysis> SemanticEnvironment::analyze(const Json& inpu
     auto projected = project(input); if (auto error = std::get_if<OperationFailure>(&projected)) return *error;
     SemanticAnalysis result; result.projection = std::get<Projection>(std::move(projected)); result.diagnostic = diagnose(result.projection.state);
     try {
-        const auto& context = input.at("lifecycleContext"); const auto& path = context.at("correctionPath"); const auto selection = path.at("status").get<std::string>(); bool known = false;
+        const auto& context = input.at("lifecycleContext");
+        if (input.contains("operationalContext") || input.contains("runtimeMode") ||
+            context.contains("operationalContext") || context.contains("runtimeMode"))
+            return fault("CLASSIFY", "BLOCKED", "Do not combine explicit APS context with the adopted lifecycle adapter");
+        const auto& path = context.at("correctionPath"); const auto selection = path.at("status").get<std::string>();
         if (selection == "selected") {
             if (parseAshState(path.at("sourceState")) != result.projection.state || path.at("profileRef") != profileRef_ || path.at("catalogRef") != catalogRef_ || path.at("codewordSetRef") != codewordRef_) throw std::invalid_argument("Witness source/authority mismatch");
             auto target = parseAshState(path.at("targetState")); if (!hasState(catalog_, target)) throw std::invalid_argument("Witness target outside adopted K");
@@ -395,26 +435,64 @@ OperationAttempt<SemanticAnalysis> SemanticEnvironment::analyze(const Json& inpu
             if (current != target) throw std::invalid_argument("Witness does not reach selected target");
             auto source = path.at("evidenceSourceReference").get<std::string>(); if (source.empty() || source.find('\\') != std::string::npos || source.starts_with("/") || source.starts_with("http:" ) || source.starts_with("https:")) throw std::invalid_argument("Witness source is not logical immutable authority");
             Json payload = selectFields(path, {"sourceState", "targetState", "codewords", "evidenceSourceReference", "profileRef", "catalogRef", "codewordSetRef"}); payload["witnessRuleID"] = "JASH-CORRECTION-WITNESS-ID-V1";
-            result.witnessID = sha256(payload.dump()); if (path.at("witnessID") != Json(result.witnessID)) throw std::invalid_argument("Witness content identity mismatch"); known = true; result.selectedTarget = target;
+            result.witnessID = sha256(payload.dump()); if (path.at("witnessID") != Json(result.witnessID)) throw std::invalid_argument("Witness content identity mismatch"); result.selectedTarget = target;
         } else if (selection == "not_selected") {
             if (!path.at("codewords").is_array() || !path.at("codewords").empty() || !path.at("targetState").is_null()) throw std::invalid_argument("Invalid explicit unselected witness");
-        } else if (result.diagnostic.admissibility == "TRANSFORMATION_COMPATIBLE" && !context.at("is_in_safe_halt").get<bool>() && !context.at("is_in_containment").get<bool>()) return fault("CLASSIFY", "BLOCKED", "Correction context unavailable");
-        std::vector<std::pair<std::pair<int, std::string>, AshState>> candidates;
-        if (result.diagnostic.admissibility == "TRANSFORMATION_INCOMPATIBLE") {
-            std::set<std::string> ids;
-            for (const auto& entry : registry_.at("entries").array_items()) {
-                auto id = entry.at("policy_id").get<std::string>(); if (!id.starts_with("FALLBACK-") || !ids.insert(id).second) throw std::invalid_argument("Invalid/duplicate fallback policy ID");
-                if (entry.at("applicability_conditions") != Json::array({"diagnostic.admissibility == TRANSFORMATION_INCOMPATIBLE", "candidate belongs to adopted fixed K", "entry is enabled by immutable registry revision"}) || entry.at("validation_requirements") != Json::array({"candidate diagnoses VALID", "candidate classifies STABLE in fresh nonterminal validation context"}) || (entry.at("escalation_on_failure") != Json("TRY_NEXT") && entry.at("escalation_on_failure") != Json("ESCALATE_TO_CONTAINMENT"))) throw std::invalid_argument("Unsupported fallback registry predicate/escalation binding");
-                auto candidate = parseAshState(entry.at("candidate_state_reference")); auto diagnostic = diagnose(candidate);
-                if (diagnostic.valid && classifySystemState(diagnostic, false, false, false, false) == SystemClass::Stable) candidates.push_back({{entry.at("ordering_rank").get<int>(), id}, candidate});
-            }
-            std::sort(candidates.begin(), candidates.end(), [](const auto& left, const auto& right) { return left.first < right.first; });
+        } else if (selection != "not_evaluated" || !path.at("codewords").is_array() || !path.at("codewords").empty()) {
+            return fault("CLASSIFY", "BLOCKED", "Invalid correction context");
         }
-        result.stateClass = classifySystemState(result.diagnostic, context.at("is_in_safe_halt").get<bool>(), context.at("is_in_containment").get<bool>(), known, !candidates.empty()); result.recovery = recoveryForClass(result.stateClass);
-        if (result.stateClass == SystemClass::Degraded && !candidates.empty()) { result.selectedFallbackID = candidates.front().first.second; result.selectedTarget = candidates.front().second; }
-        if (result.recovery == RecoveryCategory::ContainmentRequired && context.at("containmentBoundaryBreached").get<bool>()) result.recovery = blockedRecoveryTransition(result.recovery, "containment_boundary_breached");
-        if (result.recovery == RecoveryCategory::EscalationRequired && !context.at("externalAuthorityReachable").get<bool>()) result.recovery = blockedRecoveryTransition(result.recovery, "external_authority_unreachable");
-        Json evidence{{"actualState", stateJson(result.projection.state)}, {"stateClass", to_string(result.stateClass)}, {"recoveryCategory", to_string(result.recovery)}, {"lifecycleContext", context}, {"witnessID", result.witnessID}, {"catalogRef", catalogRef_}, {"codewordSetRef", codewordRef_}};
+
+        // The adopted application registry is immutable. Interpret its explicit
+        // ranks as configured APS policy 001 evidence, never as preferences.
+        Json rows = Json::array();
+        std::set<std::string> ids;
+        for (const auto& entry : registry_.at("entries").array_items()) {
+            const auto id = entry.at("policy_id").get<std::string>();
+            if (!id.starts_with("FALLBACK-") || !ids.insert(id).second ||
+                entry.at("applicability_conditions") != Json::array({"diagnostic.admissibility == TRANSFORMATION_INCOMPATIBLE", "candidate belongs to adopted fixed K", "entry is enabled by immutable registry revision"}) ||
+                entry.at("validation_requirements") != Json::array({"candidate diagnoses VALID", "candidate classifies STABLE in fresh nonterminal validation context"}) ||
+                (entry.at("escalation_on_failure") != Json("TRY_NEXT") && entry.at("escalation_on_failure") != Json("ESCALATE_TO_CONTAINMENT")))
+                throw std::invalid_argument("Unsupported application fallback rule");
+            if (!hasState(catalog_, parseAshState(entry.at("candidate_state_reference"))))
+                throw std::invalid_argument("Application fallback candidate outside approved catalog");
+            rows.push_back(Json{{"state", entry.at("candidate_state_reference")}, {"evidence", id},
+                                {"configured_rank", entry.at("ordering_rank")}});
+        }
+        const bool halt = context.at("is_in_safe_halt").get<bool>();
+        const bool contained = context.at("is_in_containment").get<bool>();
+        const bool exhausted = context.value("is_failed", false);
+        if (static_cast<int>(halt) + static_cast<int>(contained) + static_cast<int>(exhausted) > 1)
+            return fault("CLASSIFY", "BLOCKED", "Conflicting runtime modes");
+        const auto* mode = halt ? "SAFE_HALT" : contained ? "CONTAINED" : exhausted ? "FAILED" : "NORMAL";
+        result.operationalContext = Json{
+            {"context_id", "aps2-" + result.projection.completeSemanticInputHash}, {"context_version", "1"},
+            {"registry_versions", Json{{"aps", "2.0"}}}, {"propagation_risk_policy", "block"},
+            {"containment_policy", "restrict"}, {"halt_policy", "terminal"},
+            {"allowed_stable_states", catalog_.at("states")},
+            {"preferred_state", result.selectedTarget ? Json(stateSignature(*result.selectedTarget)) : Json(nullptr)},
+            {"fallback_policy_instance", Json{{"policy_id", rows.empty() ? "FALLBACK-STATE-999" : "FALLBACK-STATE-001"},
+                                               {"candidates", rows}}}};
+        result.assessment = assessState(stateJson(result.projection.state), result.operationalContext, mode);
+        if (result.assessment.at("assessment_blocked").get<bool>()) return fault("CLASSIFY", "BLOCKED", "Invalid APS context");
+        for (const auto cls : {SystemClass::Stable, SystemClass::Unstable, SystemClass::Correctable, SystemClass::Degraded,
+                               SystemClass::Contained, SystemClass::Failed, SystemClass::SafeHalt}) {
+            if (result.assessment.at("state_class") == Json(to_string(cls))) result.stateClass = cls;
+        }
+        result.recovery = recoveryForClass(result.stateClass);
+        result.selectedTarget.reset();
+        if (result.stateClass == SystemClass::Correctable) {
+            result.selectedTarget = parseAshState(result.assessment.at("selected_target"));
+        } else if (result.stateClass == SystemClass::Degraded) {
+            result.fallback = selectFallback(result.assessment, result.operationalContext);
+            if (!result.fallback.at("replacement").is_null()) {
+                result.selectedTarget = parseAshState(result.fallback.at("replacement"));
+                result.selectedFallbackID = result.operationalContext.at("fallback_policy_instance").at("policy_id").get<std::string>();
+            }
+        }
+        Json evidence{{"actualState", stateJson(result.projection.state)}, {"stateClass", to_string(result.stateClass)},
+                      {"recoveryCategory", to_string(result.recovery)}, {"lifecycleContext", context}, {"witnessID", result.witnessID},
+                      {"catalogRef", catalogRef_}, {"codewordSetRef", codewordRef_}, {"assessment", result.assessment},
+                      {"fallback", result.fallback}};
         result.diagnosticChain = actualDiagnostic("Canonical classification uses actual full-state diagnosis and complete lifecycle context", evidence, "CLASSIFICATION", "RESOLVED", "ASH-CLASSIFICATION-MAPPING-001", "ASH-CLASSIFICATION", "specs/core/system-state-classification.pseudo.md", &result.projection.diagnosticChain).chain;
         return result;
     } catch (const std::exception& error) { return fault("CLASSIFY", "FAILED", error.what()); }
@@ -472,7 +550,11 @@ OperationAttempt<SemanticPlan> SemanticEnvironment::plan(const Json& input) cons
                 return fault("PLAN", "BLOCKED", "NO_ACTION does not satisfy lifecycle success invariants", std::move(evidence));
             }
         } else {
-            if (result.analysis.recovery != RecoveryCategory::NormalizeState && result.analysis.recovery != RecoveryCategory::ApplyCorrection && result.analysis.recovery != RecoveryCategory::FallbackRequired) return fault("PLAN", "BLOCKED", "Recovery requires explicitly bound containment/escalation/terminal host capability");
+            if (result.analysis.recovery == RecoveryCategory::TargetResolutionRequired)
+                return fault("PLAN", "BLOCKED", "Target resolution required before planning", result.analysis.assessment);
+            if (result.analysis.recovery == RecoveryCategory::ApplyCorrection && result.analysis.witnessID.empty())
+                return fault("PLAN", "BLOCKED", "A reachable target does not authorize correction without a validated witness", result.analysis.assessment);
+            if (result.analysis.recovery != RecoveryCategory::ApplyCorrection && result.analysis.recovery != RecoveryCategory::FallbackRequired) return fault("PLAN", "BLOCKED", "Recovery requires explicitly bound containment/escalation/terminal host capability");
             if (!result.analysis.selectedTarget) return fault("PLAN", "BLOCKED", "No explicitly selected known target; mathematical path is not execution authority");
             if (!input.at("selectedTargetReference").contains("state") || parseAshState(input.at("selectedTargetReference").at("state")) != *result.analysis.selectedTarget || input.at("selectedTargetReference").at("availability") != Json("selected")) return fault("PLAN", "BLOCKED", "Target materialization authorization unavailable or mismatched");
             if (!input.at("realizationRuleReference").contains("ruleID") || input.at("realizationRuleReference").at("ruleID") != Json("JASH-DEMO-CARRIER-INVERSE-V1")) return fault("PLAN", "BLOCKED", "Adopted inverse rule unavailable");

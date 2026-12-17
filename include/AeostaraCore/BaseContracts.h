@@ -7,6 +7,7 @@
 
 namespace Aeostara::BaseContracts {
 enum class ContractKind {
+// BEGIN generated kinds
     AdmissibilityResult,
     ArtifactEmissionPlan,
     AshSemanticState,
@@ -66,9 +67,13 @@ enum class ContractKind {
     TransitionResult,
     VerificationPlan,
     VerificationResult,
+    OperationalContext,
+    StateAssessment,
+// END generated kinds
     Count
 };
-enum class ContractViolation { Type, Required, AdditionalProperty, Enum, Constant, Pattern, MinimumItems, MaximumItems };
+enum class ContractViolation { Type, Required, AdditionalProperty, Enum, Constant, Pattern, MinimumItems, MaximumItems,
+    Range, MinimumLength, UniqueItems, Composition };
 class ContractError final : public std::runtime_error {
 public:
     ContractError(ContractKind kind, ContractViolation violation, std::string pointer, std::string message);
@@ -84,7 +89,7 @@ private:
 std::string_view contract_name(ContractKind kind);
 void validate_contract(ContractKind kind, const Json& value);
 
-// Structural validation preserves frozen fields. Semantic algorithms must additionally
+// Structural validation enforces the pinned base schemas. Semantic algorithms must additionally
 // establish real evidence, identities, relationships, and the operation's preconditions.
 template<ContractKind Kind> class ContractValue final {
 public:
@@ -98,6 +103,7 @@ private:
 };
 template<ContractKind Kind> void to_json(Json& value, const ContractValue<Kind>& contract) { value = contract.value(); }
 template<ContractKind Kind> void from_json(const Json& value, ContractValue<Kind>& contract) { contract = ContractValue<Kind>(value); }
+// BEGIN generated aliases
 using AdmissibilityResult = ContractValue<ContractKind::AdmissibilityResult>;
 using ArtifactEmissionPlan = ContractValue<ContractKind::ArtifactEmissionPlan>;
 using AshSemanticState = ContractValue<ContractKind::AshSemanticState>;
@@ -157,4 +163,7 @@ using TransitionDefinition = ContractValue<ContractKind::TransitionDefinition>;
 using TransitionResult = ContractValue<ContractKind::TransitionResult>;
 using VerificationPlan = ContractValue<ContractKind::VerificationPlan>;
 using VerificationResult = ContractValue<ContractKind::VerificationResult>;
+using OperationalContext = ContractValue<ContractKind::OperationalContext>;
+using StateAssessment = ContractValue<ContractKind::StateAssessment>;
+// END generated aliases
 } // namespace Aeostara::BaseContracts

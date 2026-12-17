@@ -29,7 +29,10 @@ public:
     // operations requiring a new chain fail when 64 chains/16 MiB is exhausted.
     virtual OperationAttempt<BaseContracts::DiagnosticChain> resolveDiagnosticChain(const BaseContracts::DiagnosticReference& reference) const = 0;
 };
-// Immutable bindings contain actual topology depth/seed, axiom subject and
+// For operational classification supply operationalContext and runtimeMode,
+// or the adopted application adapter's completeSemanticInput. Structural
+// diagnosis, realm lookup and XOR geometry need no operational decision.
+// Immutable bindings contain actual topology depth/profile, axiom subject and
 // source/state identity, transition applicability/registry, explicit generation
 // request/profile/roles/artifacts/naming/target facts and resolvable diagnostics.
 class AshBindingProvider final : public IAshBindingProvider {

@@ -449,9 +449,9 @@ Json::Json(double value) : data_(nullptr) {
     char buffer[64]{};
     const auto converted = std::to_chars(buffer, buffer + sizeof(buffer), value);
     if (converted.ec != std::errc{}) fail(JsonErrorCode::Range, "Cannot encode floating interop number");
-    data_ = Number{canonical_number(std::string_view(buffer, static_cast<std::size_t>(converted.ptr - buffer)))};
+    data_ = Number{canonical_number(std::string_view(buffer, static_cast<std::size_t>(converted.ptr - buffer))), true};
 }
-Json Json::number(std::string_view exactLexeme) { Json result; result.data_ = Number{canonical_number(exactLexeme)}; return result; }
+Json Json::number(std::string_view exactLexeme) { Json result; result.data_ = Number{canonical_number(exactLexeme), exactLexeme.find_first_of(".eE") != std::string_view::npos}; return result; }
 Json Json::parse(std::string_view bytes) { return Parser(bytes).parse(); }
 bool Json::is_number_integer() const noexcept { return is_number() && std::get<Number>(data_).text.find('.') == std::string::npos; }
 std::size_t Json::size() const noexcept {

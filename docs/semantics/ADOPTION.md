@@ -1,5 +1,11 @@
 # Adopted JSON-to-ASH supplement
 
+## SDK 0.1.0-rc.2
+
+The [current baseline](../../AEOSTARA_BASELINE_REFERENCE.md) governs the state encoding, classification and recovery rules. The original supplement below remains the application authority for the opt-in mapping profiles, recognized-state catalog, evidence, policy and inverse realization. Retain the original bytes and digest for provenance. Use [the migration guide](../windows/ASH_CONFORMANCE.md) for codewords and execution decisions.
+
+## Original adoption for 0.1.0-rc.1
+
 On October 11, 2026, the repository owner explicitly adopted the exact reviewed `JSON_TO_ASH_MAPPING_CONTRACT.json`, SHA-256 `98539d83ad6199cecc26eb7b9fcb92993073a2e511ebf70191330cd46ba35dc7`, including all eight adoption decisions and its outer failure representation, and instructed implementation, testing and publication.
 
 The preserved JSON and companion proposal retain their historical proposal labels. This adoption record supplies the subsequent authority state without altering the reviewed bytes. The supplement is authoritative for this SDK assignment. It does not amend or advance the pinned upstream repositories:

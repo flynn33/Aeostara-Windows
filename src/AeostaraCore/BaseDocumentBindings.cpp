@@ -220,7 +220,7 @@ OperationAttempt<BaseContracts::MappingResult> BaseDocumentBindings::project(con
             bindings.push_back(Json{{"dimensionID", dimension.coordinate}, {"sourcePointers", pointers}, {"mappingRule", environment_.profile().at("evaluatorID")}, {"evidence", dimension.sources}, {"diagnosticReference", bundle.reference}});
         }
         const auto coordinates = stateJson(actual.state); const auto stateHash = sha256(coordinates.canonical());
-        Json state{{"stateID", "ASH-STATE-" + stateHash}, {"coordinates", coordinates}, {"sourceReference", "semantic-input-" + actual.completeSemanticInputHash}, {"canonicalHash", stateHash}};
+        Json state{{"stateID", realmID(actual.state)}, {"coordinates", coordinates}, {"sourceReference", "semantic-input-" + actual.completeSemanticInputHash}, {"canonicalHash", stateHash}};
         return BaseContracts::MappingResult(Json{{"mappingResultID", "mapping-" + actual.completeSemanticInputHash}, {"status", "MAPPED"}, {"projectedState", state}, {"dimensionBindings", bindings}, {"ambiguities", Json::array()}, {"diagnosticReferences", Json::array({bundle.reference})}});
     } catch (const std::exception& error) { return failure(OperationPhase::Project, OperationCode::InvalidInput, error.what(), Json{{"observed", observed.value()}, {"desired", desired.value()}, {"spec", spec.value()}}); }
 }

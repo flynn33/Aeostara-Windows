@@ -1,12 +1,12 @@
 # Windows SDK release assets
 
-SDK identity comes from `SDK_VERSION`; the first SDK candidate is `0.1.0-rc.1`. The owner publication tag is `sdk/windows/v0.1.0-rc.1`, bound to the exact clean tested source commit. GitHub publication is a prerelease and is not marked latest.
+SDK identity comes from `SDK_VERSION`; this SDK candidate is `0.1.0-rc.2`. The owner publication tag is `sdk/windows/v0.1.0-rc.2`, bound to the exact clean tested source commit. GitHub publication is a prerelease and is not marked latest.
 
-Five assets are published:
+The release package has five assets:
 
-- `aeostara-windows-sdk-0.1.0-rc.1-msvc-v143-x64.zip`
-- `Aeostara.Windows.SDK.0.1.0-rc.1.nupkg`
-- `aeostara-windows-sdk-developer-kit-0.1.0-rc.1.zip`
+- `aeostara-windows-sdk-0.1.0-rc.2-msvc-v143-x64.zip`
+- `Aeostara.Windows.SDK.0.1.0-rc.2.nupkg`
+- `aeostara-windows-sdk-developer-kit-0.1.0-rc.2.zip`
 - `release-manifest.json`
 - `SHA256SUMS`
 

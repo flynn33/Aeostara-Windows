@@ -9,8 +9,8 @@ using namespace Aeostara::BaseBindings;
 namespace {
 std::size_t assertions = 0;
 void check(bool value, const char* message) { ++assertions; if (!value) throw std::runtime_error(message); }
-Json rules() { return Json::array({Json{{"ruleID", "ASH-STATE-STRUCTURE-001"}, {"ruleFamily", "ASH-STATE"}, {"sourceReference", "https://github.com/flynn33/ASH-Pattern-System/blob/e123f5d7fdbb381179971f721a3292c31eb1cbc2/specs/core/ash-state-space.pseudo.md"}}}); }
-std::vector<std::string> sources() { return {"https://github.com/flynn33/aeostara/blob/774b981ef2267a41c1b1a59497b2b0746a86f32b/specs/algorithms/semantic_projection.pseudo.md", "supplement-sha256:98539d83ad6199cecc26eb7b9fcb92993073a2e511ebf70191330cd46ba35dc7"}; }
+Json rules() { return Json::array({Json{{"ruleID", "ASH-STATE-STRUCTURE-001"}, {"ruleFamily", "ASH-STATE"}, {"sourceReference", "https://github.com/flynn33/ASH-Pattern-System/blob/72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123/specs/core/ash-state-space.pseudo.md"}}}); }
+std::vector<std::string> sources() { return {"https://github.com/flynn33/aeostara/blob/22cf8e5d15f8738ac39abfed1b0337fd135dd12a/specs/algorithms/semantic_projection.pseudo.md", "supplement-sha256:98539d83ad6199cecc26eb7b9fcb92993073a2e511ebf70191330cd46ba35dc7"}; }
 BaseContracts::JsonDocumentReference reference(const Json& snapshot, const char* role) { return BaseContracts::JsonDocumentReference(Json{{"documentID", snapshot.at("revision")}, {"role", role}, {"canonicalHash", snapshot.at("proposedCanonicalSha256")}, {"sourceReference", snapshot.at("sourceName")}}); }
 std::vector<CapturedDocument> captures(const Json& input) { return {{reference(input.at("observedSnapshot"), "OBSERVED"), input.at("observedSnapshot").at("rawUtf8").get<std::string>()}, {reference(input.at("desiredSnapshot"), "DESIRED"), input.at("desiredSnapshot").at("rawUtf8").get<std::string>()}}; }
 SemanticEnvironment environment(const Json&) { return SemanticEnvironment::adoptedDirect(); }

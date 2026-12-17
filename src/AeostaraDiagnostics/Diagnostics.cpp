@@ -69,7 +69,7 @@ bool safeKey(std::string_view key) {
 }
 bool vocabulary(std::string_view text) {
     static constexpr std::string_view values[] = {"STABLE", "UNSTABLE", "CORRECTABLE", "DEGRADED", "CONTAINED", "FAILED", "SAFE_HALT",
-        "NO_ACTION", "NORMALIZE_STATE", "APPLY_CORRECTION", "FALLBACK_REQUIRED", "CONTAINMENT_REQUIRED", "ESCALATION_REQUIRED", "TERMINAL_NO_RECOVERY",
+        "NO_ACTION", "TARGET_RESOLUTION_REQUIRED", "APPLY_CORRECTION", "FALLBACK_REQUIRED", "CONTAINMENT_ACTIVE", "EXTERNAL_ESCALATION_REQUIRED", "TERMINAL_NO_RECOVERY",
         "VALID", "INVALID", "COMPATIBLE", "INCOMPATIBLE", "NORMALIZABLE", "NOT_NORMALIZABLE", "MAPPED", "BLOCKED", "AMBIGUOUS"};
     return std::find(std::begin(values), std::end(values), text) != std::end(values);
 }

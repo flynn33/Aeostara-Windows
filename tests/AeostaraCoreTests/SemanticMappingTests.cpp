@@ -18,6 +18,7 @@
 #include <thread>
 #include <system_error>
 #include <set>
+#include <algorithm>
 using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 using namespace Aeostara;
 namespace AeostaraCoreTests {
@@ -28,25 +29,28 @@ template<class T> T actual(OperationAttempt<T> result) {
 }
 Json stateValue(const AshState& state, const std::string& source = "test:explicit-generation-context") {
     const auto coordinates = stateJson(state); const auto hash = sha256(coordinates.dump());
-    return {{"stateID", "ASH-STATE-" + hash}, {"coordinates", coordinates}, {"canonicalHash", hash}, {"sourceReference", source}};
+    unsigned index = 0;
+    for (const auto bit : state) index = (index << 1) | bit;
+    return {{"stateID", "APS-REALM-" + std::to_string(index + 1000).substr(1)}, {"coordinates", coordinates}, {"canonicalHash", hash}, {"sourceReference", source}};
 }
 Json bindContent(Json object) { object["contentHash"] = sha256(object.dump()); return object; }
 // Literal transcription of the pinned ASH codeword-set exhaustive enumeration.
 constexpr std::array<std::string_view, 16> pinnedCodewords{
-    "000000000", "000011110", "001100110", "001111000",
-    "010101010", "010110100", "011001100", "011010010",
-    "100101100", "100110010", "101001010", "101010100",
-    "110000110", "110011000", "111100000", "111111110"};
+    "000000000", "000011101", "001100101", "001111000",
+    "010101001", "010110100", "011001100", "011010001",
+    "100101100", "100110001", "101001001", "101010100",
+    "110000101", "110011000", "111100000", "111111101"};
 AshState independentBits(std::string_view literal) {
     AshState result{};
     for (std::size_t index = 0; index < 9; ++index) result[index] = static_cast<unsigned char>(literal[index] - '0');
     return result;
 }
-Json transitionDefinition() {
-    return {{"transitionID", "test:nonzero-canonical-transition"}, {"codewordReference", "test:pinned-enumeration"},
+Json transitionDefinition(std::size_t rank = 14) {
+    const auto suffix = std::to_string(100 + rank).substr(1);
+    return {{"transitionID", "APS-TRANSITION-CW-" + suffix}, {"codewordReference", "APS-CW-" + suffix},
         {"preconditions", Json::array({Json("FULL_NINE_BINARY_STATE"), Json("CANONICAL_CODEWORD")})},
         {"diagnosticRules", Json::array({Json{{"ruleID", "ASH-CODEWORD-STRUCTURE-001"}, {"ruleFamily", "ASH-CODEWORD"},
-            {"sourceReference", "https://github.com/flynn33/ASH-Pattern-System/blob/e123f5d7fdbb381179971f721a3292c31eb1cbc2/specs/core/codeword-set.pseudo.md"}}})}};
+            {"sourceReference", "https://github.com/flynn33/ASH-Pattern-System/blob/72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123/specs/core/codeword-set.pseudo.md"}}})}};
 }
 template<class T> void assertTerminalRejection(const OperationAttempt<T>& attempted, const Json& complete, const char* operation) {
     Assert::IsTrue(std::holds_alternative<OperationFailure>(attempted)); const auto& failure = std::get<OperationFailure>(attempted);
@@ -57,7 +61,7 @@ template<class T> void assertTerminalRejection(const OperationAttempt<T>& attemp
     const auto& envelope = failure.diagnosticChain.at("diagnostics").at(size_t{0}); const auto& ash = envelope.at("evidence").at("ashDiagnostic");
     Assert::IsTrue(ash.at("diagnostic_kind") == Json("RECOVERY")); Assert::IsTrue(ash.at("stage") == Json("DETECTION")); Assert::IsTrue(ash.at("disposition") == Json("TERMINAL"));
     Assert::IsTrue(envelope.at("parentDiagnosticID").is_null()); Assert::IsTrue(envelope.at("ruleReferences").at(size_t{0}).at("ruleID") == Json("ASH-RECOVERY-ACTION-001"));
-    Assert::IsTrue(envelope.at("ruleReferences").at(size_t{0}).at("sourceReference") == Json("https://github.com/flynn33/ASH-Pattern-System/blob/e123f5d7fdbb381179971f721a3292c31eb1cbc2/specs/core/recoverability-semantics.pseudo.md"));
+    Assert::IsTrue(envelope.at("ruleReferences").at(size_t{0}).at("sourceReference") == Json("https://github.com/flynn33/ASH-Pattern-System/blob/72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123/specs/core/recoverability-semantics.pseudo.md"));
     bool missingHistoryReported = false; for (const auto& unavailable : failure.unavailableEvidence) if (unavailable.field == "priorSafeHaltDiagnosticChain" && !unavailable.reason.empty()) missingHistoryReported = true;
     Assert::IsTrue(missingHistoryReported); (void)operationFailureJson(failure);
 }
@@ -115,6 +119,46 @@ TEST_METHOD(AllPublicStateConsumersRejectNonbinaryCoordinates) {
         Assert::ExpectException<std::invalid_argument>([&] { (void)classifySystemState(diagnostic, false, false, false, false); });
     }
 }
+TEST_METHOD(RawCoordinateSpellingCannotBypassIntegerRequirement) {
+    const auto env = SemanticEnvironment::adoptedDirect();
+    for (const auto token : {"1.0", "1e0"}) {
+        auto input = Testing::repairInput();
+        auto& snapshot = input["observedSnapshot"];
+        const auto raw = std::string(R"({"state_vector":[)") + token + ",1,1,1,0,0,0,0,0]}";
+        snapshot["rawUtf8"] = Json::captured_raw_utf8(raw);
+        snapshot["rawByteSha256"] = sha256(raw);
+        Assert::IsTrue(Json::parse(raw).canonical() == snapshot.at("document").canonical());
+        const auto projected = env.project(input);
+        Assert::IsTrue(std::holds_alternative<OperationFailure>(projected));
+        Assert::IsFalse(std::get<OperationFailure>(projected).mutationMayHaveOccurred());
+    }
+}
+TEST_METHOD(ConflictingRuntimeModesAreBlocked) {
+    const auto env = SemanticEnvironment::adoptedDirect();
+    const auto diagnosis = env.diagnose(AshState{});
+    Assert::ExpectException<std::invalid_argument>([&] { (void)classifySystemState(diagnosis, true, true, false, false); });
+    auto conflicting = Testing::healthyInput();
+    conflicting["lifecycleContext"]["is_in_safe_halt"] = true;
+    conflicting["lifecycleContext"]["is_in_containment"] = true;
+    Assert::IsTrue(std::holds_alternative<OperationFailure>(env.plan(conflicting)));
+}
+TEST_METHOD(CurrentAuthorityAndWitnessAreRequiredBeforePlanning) {
+    const auto env = SemanticEnvironment::adoptedDirect();
+    auto input = Testing::repairInput();
+    Assert::IsTrue(std::holds_alternative<SemanticPlan>(env.plan(input)));
+    input["ashAuthorityReference"]["sourceSha256"] = std::string(64, '0');
+    Assert::IsTrue(std::holds_alternative<OperationFailure>(env.plan(input)));
+    input = Testing::repairInput();
+    input["lifecycleContext"]["correctionPath"]["codewordSetRef"]["semanticDefinitionHash"] = std::string(64, '0');
+    Assert::IsTrue(std::holds_alternative<OperationFailure>(env.plan(input)));
+    input = Testing::repairInput();
+    input["lifecycleContext"]["correctionPath"] = Json{{"status", "not_selected"}, {"codewords", Json::array()}, {"targetState", nullptr}};
+    const auto assessment = actual(env.analyze(input));
+    Assert::IsTrue(assessment.stateClass == SystemClass::Correctable && assessment.witnessID.empty());
+    const auto blocked = env.plan(input);
+    Assert::IsTrue(std::holds_alternative<OperationFailure>(blocked));
+    Assert::IsFalse(std::get<OperationFailure>(blocked).mutationMayHaveOccurred());
+}
 TEST_METHOD(FullCodewordOrbitIndependentlyDiagnosesAll512States) {
     auto env = SemanticEnvironment::adoptedDirect(); std::size_t valid = 0, compatible = 0, incompatible = 0;
     for (unsigned number = 0; number < 512; ++number) {
@@ -145,10 +189,12 @@ TEST_METHOD(PinnedCodewordsAndAll512OrbitsProveNineCoordinateXorAndInvolution) {
 }
 TEST_METHOD(PublicNonzeroTransformationsAndRegisteredTransitionsAreDeterministicAndReversible) {
     const auto initial = independentBits("101010101");
-    for (const auto literal : {std::string_view("000011110"), std::string_view("101001010"), std::string_view("111111110")}) {
+    for (const auto literal : {std::string_view("000011101"), std::string_view("101001001"), std::string_view("111111101")}) {
         const auto word = independentBits(literal); AshState expected{};
         for (std::size_t bit = 0; bit < 9; ++bit) expected[bit] = static_cast<unsigned char>((initial[bit] + (literal[bit] - '0')) % 2);
-        const BaseContracts::AshState input(stateValue(initial)); const BaseContracts::AshState output(stateValue(expected)); const auto definition = transitionDefinition();
+        const BaseContracts::AshState input(stateValue(initial)); const BaseContracts::AshState output(stateValue(expected));
+        const auto rank = std::find(pinnedCodewords.begin(), pinnedCodewords.end(), literal) - pinnedCodewords.begin();
+        const auto definition = transitionDefinition(static_cast<std::size_t>(rank));
         const Json bindings{{"transitionRegistry", Json::array({Json{{"definition", definition}, {"codeword", stateJson(word)}, {"sourceReference", "test:pinned-nonzero-member"}}})}};
         const auto before = bindings; AshBindingProvider provider(SemanticEnvironment::adoptedDirect(), bindings);
         const auto reference = actual(provider.evaluateAdmissibility(input)).value().at("diagnosticReference");
@@ -172,7 +218,9 @@ TEST_METHOD(RecognizedRealmsAndCompatibleNormalizationRepeatWithoutSideEffects) 
     for (const auto literal : {std::string_view("000000000"), std::string_view("000000001")}) {
         const BaseContracts::AshState state(stateValue(independentBits(literal))); AshBindingProvider provider(env, Json::object());
         const auto realm = actual(provider.resolveRealmIdentity(state)); Assert::IsTrue(realm == actual(provider.resolveRealmIdentity(state)));
-        Assert::AreEqual(std::string(literal), realm.value().at("encoding").get<std::string>());
+        Assert::AreEqual(std::string(literal), realm.value().at("stateReference").get<std::string>());
+        Assert::IsTrue(realm.value().at("realmID") == state.value().at("stateID"));
+        Assert::IsTrue(realm.value().at("encoding") == Json("F2^9-binary-vector"));
     }
     auto bindings = generationBindings(); const auto compatible = independentBits("111100000");
     bindings["generation"]["request"]["seed_state"] = stateJson(compatible);
@@ -191,43 +239,90 @@ TEST_METHOD(IncompatibleNormalizationCannotFabricateARecognizedTarget) {
     const auto before = bindings; AshBindingProvider provider(env, bindings); const auto rejected = provider.generateMaterializationPlan(BaseContracts::AshState(stateValue(incompatible)));
     Assert::IsTrue(std::holds_alternative<OperationFailure>(rejected)); Assert::IsFalse(std::get<OperationFailure>(rejected).diagnosticChain.is_null()); Assert::IsTrue(bindings == before);
 }
-TEST_METHOD(TopologyDepthsTwoAndThreePreserveIndependentTernaryOrderAndLineage) {
-    const BaseContracts::AshState state(stateValue(AshState{}));
-    for (const int depth : {2, 3}) {
-        const Json bindings{{"topology", Json{{"depth", depth}, {"seed", "ordered-root"}, {"sourceReference", "test:explicit-normalized-topology"}}}};
-        const auto before = bindings; AshBindingProvider provider(SemanticEnvironment::adoptedDirect(), bindings);
-        const auto topology = actual(provider.generateTopology(state)); Assert::IsTrue(topology == actual(provider.generateTopology(state)));
-        Json allNodes = Json::array({Json{{"node_id", "ordered-root"}, {"parent_id", nullptr}, {"depth", 0}, {"ordinal", 0}, {"branch_kind", "root"}, {"path_token", "ordered-root"}}});
-        Json frontier = allNodes; Json edges = Json::array(); std::set<std::string> unique{"ordered-root"};
-        for (int generation = 1; generation <= depth; ++generation) {
-            Json next = Json::array(); int ordinal = 0;
-            for (const auto& parent : frontier.array_items()) for (const auto kind : {"continuation", "positive", "negative"}) {
-                const auto id = parent.at("node_id").get<std::string>() + "/" + kind; Assert::IsTrue(unique.insert(id).second);
-                const Json node{{"node_id", id}, {"parent_id", parent.at("node_id")}, {"depth", generation}, {"ordinal", ordinal++}, {"branch_kind", kind}, {"path_token", id}};
-                next.array_items().push_back(node); allNodes.array_items().push_back(node); edges.array_items().push_back(Json{{"parent_id", parent.at("node_id")}, {"child_id", id}});
+TEST_METHOD(StructuralTopologyPreservesAllPathsAndLeafOrderFromAnyRealm) {
+    const auto compatible = independentBits("111100000");
+    const auto env = SemanticEnvironment::adoptedDirect();
+    Assert::IsTrue(env.diagnose(compatible).admissibility == "TRANSFORMATION_COMPATIBLE");
+    const BaseContracts::AshState state(stateValue(compatible));
+    for (const int depth : {0, 1, 2, 3, 6}) {
+        const Json bindings{{"topology", Json{{"depth", depth}, {"seed", "ordered-root"}, {"sourceReference", "test:structural-topology"}}}};
+        const auto before = bindings; AshBindingProvider provider(env, bindings);
+        const auto topology = actual(provider.generateTopology(state));
+        Assert::IsTrue(topology == actual(provider.generateTopology(state)));
+        Assert::IsTrue(topology.value().at("rootState") == state.value());
+        Assert::IsTrue(topology.value().at("topologyID") == Json("aps-structural-2.0/APS-REALM-480/" + std::to_string(depth)));
+        Json nodes = Json::array(), edges = Json::array(), leaves = Json::array();
+        std::vector<std::string> level{"R"};
+        std::set<std::string> unique;
+        for (int generation = 0; generation <= depth; ++generation) {
+            std::vector<std::string> next;
+            std::size_t ordinal = 0;
+            for (const auto& path : level) {
+                auto id = path;
+                std::replace(id.begin(), id.end(), '/', '.');
+                Assert::IsTrue(unique.insert(id).second);
+                const Json parent = generation ? Json(path.substr(0, path.size() - 2)) : Json(nullptr);
+                nodes.push_back(Json{{"path", path}, {"node_id", "APS-NODE-" + id}, {"parent_path", parent},
+                    {"depth", generation}, {"generation_ordinal", ordinal++}, {"global_ordinal", nodes.size()}, {"is_leaf", generation == depth}});
+                if (generation) edges.push_back(Json{{"from", parent}, {"to", path}});
+                if (generation == depth) leaves.push_back(path);
+                else for (const auto token : {"C", "P", "N"}) next.push_back(path + "/" + token);
             }
-            frontier = next;
+            level = std::move(next);
         }
-        Assert::IsTrue(topology.value().at("nodes") == frontier); Assert::IsTrue(topology.value().at("lineage").at("allNodes") == allNodes);
-        Assert::IsTrue(topology.value().at("edges") == edges); Assert::AreEqual(depth, topology.value().at("lineage").at("depth").get<int>());
-        Assert::AreEqual(std::string("ordered-root"), topology.value().at("lineage").at("seed").get<std::string>()); Assert::IsTrue(bindings == before);
-        Assert::AreEqual(static_cast<std::size_t>(depth == 2 ? 9 : 27), topology.value().at("nodes").size()); Assert::AreEqual(static_cast<std::size_t>(depth == 2 ? 13 : 40), unique.size());
-        for (const auto& reference : topology.value().at("diagnosticReferences").array_items()) validateDiagnosticChain(actual(provider.resolveDiagnosticChain(BaseContracts::DiagnosticReference(reference))).value(), true);
+        Assert::IsTrue(topology.value().at("nodes") == nodes);
+        Assert::IsTrue(topology.value().at("edges") == edges);
+        const auto& lineage = topology.value().at("lineage");
+        Assert::IsTrue(lineage.at("profile") == Json("aps-structural-2.0"));
+        Assert::AreEqual(depth, lineage.at("depth").get<int>());
+        Assert::IsTrue(lineage.at("leaves") == leaves && lineage.at("totalNodes") == Json(unique.size()) && lineage.at("leafCount") == Json(leaves.size()));
+        Assert::IsTrue(bindings == before);
+        for (const auto& reference : topology.value().at("diagnosticReferences").array_items())
+            validateDiagnosticChain(actual(provider.resolveDiagnosticChain(BaseContracts::DiagnosticReference(reference))).value(), true);
     }
+    AshBindingProvider excessive(env, Json{{"topology", Json{{"depth", 7}, {"seed", "ordered-root"}, {"sourceReference", "test:excessive-depth"}}}});
+    Assert::IsTrue(std::holds_alternative<OperationFailure>(excessive.generateTopology(state)));
 }
-TEST_METHOD(TopologyRejectsCompatibleStateThatHasNotBeenNormalized) {
-    const auto compatible = independentBits("111100000"); const auto env = SemanticEnvironment::adoptedDirect(); Assert::IsTrue(env.diagnose(compatible).admissibility == "TRANSFORMATION_COMPATIBLE");
-    const Json bindings{{"topology", Json{{"depth", 1}, {"seed", "invalid-seed"}, {"sourceReference", "test:unnormalized-topology-input"}}}};
-    const auto before = bindings; AshBindingProvider provider(env, bindings); const auto rejected = provider.generateTopology(BaseContracts::AshState(stateValue(compatible)));
-    Assert::IsTrue(std::holds_alternative<OperationFailure>(rejected)); Assert::IsFalse(std::get<OperationFailure>(rejected).diagnosticChain.is_null()); Assert::IsTrue(bindings == before);
+TEST_METHOD(AssignedTopologyUsesActiveNinthCoordinateAndExactLeafMass) {
+    const Json context{{"depth", 4}, {"profile", "ash-model-1.1.0"}, {"sourceReference", "test:assigned-topology"}};
+    AshBindingProvider provider(SemanticEnvironment::adoptedDirect(), Json{{"topology", context}});
+    const auto topology = actual(provider.generateTopology(BaseContracts::AshState(stateValue(AshState{}))));
+    Assert::AreEqual(size_t{121}, topology.value().at("nodes").size());
+    Assert::AreEqual(size_t{81}, topology.value().at("lineage").at("leaves").size());
+    std::array<unsigned, 16> mass{};
+    for (const auto& edge : topology.value().at("edges").array_items()) {
+        const auto path = edge.at("to").get<std::string>();
+        if (path.size() != 9) continue;
+        const auto message = std::stoul(edge.at("message").get<std::string>(), nullptr, 2);
+        const auto& weight = edge.at("weight");
+        const auto denominator = weight.at(size_t{1}).get<unsigned>();
+        Assert::IsTrue(weight.at(size_t{0}) == Json(1) && denominator > 0 && 256U % denominator == 0);
+        mass.at(message) += 256U / denominator;
+        if (path == "R/C/C/C/P") {
+            Assert::IsTrue(edge.at("transitionID") == Json("APS-TRANSITION-CW-09"));
+            Assert::IsTrue(edge.at("targetRealm") == Json("APS-REALM-305"));
+            Assert::IsTrue(message == 1 && denominator == 32);
+        }
+    }
+    constexpr std::array<unsigned, 16> expected{34, 24, 24, 14, 24, 18, 14, 8, 24, 14, 18, 8, 14, 8, 8, 2};
+    Assert::IsTrue(mass == expected);
+    const auto odd = BaseContracts::AshState(stateValue(independentBits("000000001")));
+    Assert::IsTrue(std::holds_alternative<OperationFailure>(provider.generateTopology(odd)));
 }
-TEST_METHOD(RegisteredTransitionRejectsUnrecognizedInputState) {
+TEST_METHOD(RegisteredTransitionAcceptsUnrecognizedRealmButRejectsWrongRank) {
     const auto definition = transitionDefinition(); const auto unrecognized = independentBits("101010101"); const auto env = SemanticEnvironment::adoptedDirect();
     const auto diagnosis = env.diagnose(unrecognized); Assert::IsFalse(diagnosis.valid); Assert::IsTrue(diagnosis.admissibility == "TRANSFORMATION_COMPATIBLE");
-    const Json bindings{{"transitionRegistry", Json::array({Json{{"definition", definition}, {"codeword", stateJson(independentBits("111100000"))}, {"sourceReference", "test:registered-invalid-input"}}})}};
+    Json bindings{{"transitionRegistry", Json::array({Json{{"definition", definition}, {"codeword", stateJson(independentBits("111100000"))}, {"sourceReference", "test:registered-input"}}})}};
     const auto before = bindings; AshBindingProvider provider(env, bindings);
-    const auto rejected = provider.resolveTransition(BaseContracts::AshState(stateValue(unrecognized)), BaseContracts::TransitionDefinition(definition));
-    Assert::IsTrue(std::holds_alternative<OperationFailure>(rejected)); Assert::IsFalse(std::get<OperationFailure>(rejected).diagnosticChain.is_null()); Assert::IsTrue(bindings == before);
+    const BaseContracts::AshState state(stateValue(unrecognized));
+    const BaseContracts::TransitionDefinition registered(definition);
+    const auto result = actual(provider.resolveTransition(state, registered));
+    Assert::IsTrue(result.value().at("outputState").at("coordinates") == stateJson(independentBits("010110101")));
+    Assert::IsTrue(bindings == before);
+    bindings["transitionRegistry"].at(size_t{0})["codeword"] = stateJson(independentBits("100110001"));
+    AshBindingProvider mismatched(env, bindings);
+    const auto rejected = mismatched.resolveTransition(state, registered);
+    Assert::IsTrue(std::holds_alternative<OperationFailure>(rejected)); Assert::IsFalse(std::get<OperationFailure>(rejected).diagnosticChain.is_null());
 }
 TEST_METHOD(CodewordTransformationRejectsUnresolvedDiagnosticChainReference) {
     AshBindingProvider provider(SemanticEnvironment::adoptedDirect(), Json::object()); const BaseContracts::AshState state(stateValue(AshState{})); const auto word = independentBits("111100000");
@@ -273,13 +368,16 @@ TEST_METHOD(SafeHaltLifecycleRejectsGenerationBeforeStateTransitions) {
     const auto repeated = provider.generateMaterializationPlan(BaseContracts::AshState(stateValue(AshState{})));
     Assert::IsTrue(operationFailureJson(std::get<OperationFailure>(rejected)) == operationFailureJson(std::get<OperationFailure>(repeated)));
 }
-TEST_METHOD(RealmEncoderRejectsUnrecognizedStateWithoutNormalization) {
-    AshBindingProvider provider(SemanticEnvironment::adoptedDirect(), Json::object()); AshState compatible = canonicalCodewords().at(1);
-    const auto rejected = provider.resolveRealmIdentity(BaseContracts::AshState(stateValue(compatible)));
-    Assert::IsTrue(std::holds_alternative<OperationFailure>(rejected)); Assert::IsFalse(std::get<OperationFailure>(rejected).diagnosticChain.is_null());
-    const auto realm = actual(provider.resolveRealmIdentity(BaseContracts::AshState(stateValue(AshState{}))));
-    Assert::AreEqual(std::string("000000000"), realm.value().at("encoding").get<std::string>());
-    Assert::AreEqual(std::string("ASH-REALM-000000000"), realm.value().at("realmID").get<std::string>());
+TEST_METHOD(RealmEncoderAcceptsOldMaskAsStateButRejectsForgedContent) {
+    AshBindingProvider provider(SemanticEnvironment::adoptedDirect(), Json::object());
+    auto state = stateValue(independentBits("100110010"));
+    const auto realm = actual(provider.resolveRealmIdentity(BaseContracts::AshState(state)));
+    Assert::AreEqual(std::string("100110010"), realm.value().at("stateReference").get<std::string>());
+    Assert::AreEqual(std::string("APS-REALM-306"), realm.value().at("realmID").get<std::string>());
+    state["stateID"] = "APS-REALM-305";
+    Assert::IsTrue(std::holds_alternative<OperationFailure>(provider.resolveRealmIdentity(BaseContracts::AshState(state))));
+    state["stateID"] = "APS-REALM-306"; state["canonicalHash"] = std::string(64, '0');
+    Assert::IsTrue(std::holds_alternative<OperationFailure>(provider.resolveRealmIdentity(BaseContracts::AshState(state))));
 }
 TEST_METHOD(AxiomDiagnosticsExplainEveryPredicateAndComputeOverallConjunction) {
     const BaseContracts::AshState state(stateValue(AshState{})); auto subject = axiomSubject(state); subject["self_model_available"] = false;
@@ -290,8 +388,8 @@ TEST_METHOD(AxiomDiagnosticsExplainEveryPredicateAndComputeOverallConjunction) {
 TEST_METHOD(CompleteGenerationBindingsProduceDeterministicPureEmission) {
     AshBindingProvider provider(SemanticEnvironment::adoptedDirect(), generationBindings()); const BaseContracts::AshState state(stateValue(AshState{}));
     const auto first = actual(provider.generateMaterializationPlan(state)); const auto second = actual(provider.generateMaterializationPlan(state)); Assert::IsTrue(first == second);
-    Assert::AreEqual(size_t{3}, first.value().at("planElements").size()); Assert::AreEqual(size_t{5}, first.value().at("semanticInputs").at("axiomDiagnostics").size());
-    const auto emission = actual(provider.planArtifactEmission(first)); Assert::AreEqual(size_t{3}, emission.value().at("artifacts").size()); Assert::AreEqual(size_t{3}, emission.value().at("traceability").size());
+    Assert::AreEqual(size_t{4}, first.value().at("planElements").size()); Assert::AreEqual(size_t{5}, first.value().at("semanticInputs").at("axiomDiagnostics").size());
+    const auto emission = actual(provider.planArtifactEmission(first)); Assert::AreEqual(size_t{4}, emission.value().at("artifacts").size()); Assert::AreEqual(size_t{4}, emission.value().at("traceability").size());
     AshBindingProvider planOnly(SemanticEnvironment::adoptedDirect(), Json::object());
     const auto independentEmission = actual(planOnly.planArtifactEmission(first)); Assert::IsTrue(independentEmission == emission);
     auto missing = first.value(); missing["semanticInputs"].object_items().erase("diagnosticChains"); auto content = missing; content.object_items().erase("planID"); content.object_items().erase("planHash"); missing["planHash"] = sha256(content.dump()); missing["planID"] = "generation-" + missing.at("planHash").get<std::string>();
@@ -299,8 +397,7 @@ TEST_METHOD(CompleteGenerationBindingsProduceDeterministicPureEmission) {
 }
 TEST_METHOD(SuccessfulProviderReferencesResolveThroughPublicDiagnosticTransport) {
     const BaseContracts::AshState state(stateValue(AshState{})); auto bindings = generationBindings(); bindings["topology"] = bindings.at("generation").at("topology");
-    const Json definition{{"transitionID", "test:zero-transition"}, {"codewordReference", "test:canonical-zero"}, {"preconditions", Json::array({Json("FULL_NINE_BINARY_STATE"), Json("CANONICAL_CODEWORD")})},
-        {"diagnosticRules", Json::array({Json{{"ruleID", "ASH-CODEWORD-STRUCTURE-001"}, {"ruleFamily", "ASH-CODEWORD"}, {"sourceReference", "https://github.com/flynn33/ASH-Pattern-System/blob/e123f5d7fdbb381179971f721a3292c31eb1cbc2/specs/core/codeword-set.pseudo.md"}}})}};
+    const auto definition = transitionDefinition(0);
     bindings["transitionRegistry"] = Json::array({Json{{"definition", definition}, {"codeword", stateJson(AshState{})}, {"sourceReference", "test:registered-zero-transition"}}});
     AshBindingProvider provider(SemanticEnvironment::adoptedDirect(), bindings); const IAshBindingProvider& publicProvider = provider;
     const auto resolves = [&](const Json& reference) {
@@ -314,7 +411,8 @@ TEST_METHOD(SuccessfulProviderReferencesResolveThroughPublicDiagnosticTransport)
     resolves(actual(publicProvider.resolveTransition(state, BaseContracts::TransitionDefinition(definition))).value().at("diagnosticReference"));
     const BaseContracts::CodewordTransformation transformation(Json{{"transformationID", "test:explicit-zero-xor"}, {"inputState", state.value()}, {"outputState", state.value()}, {"codeword", stateJson(AshState{})}, {"diagnosticReference", admissibility.value().at("diagnosticReference")}});
     resolves(actual(publicProvider.applyCodewordTransformation(transformation)).value().at("diagnosticReference"));
-    for (const auto& reference : actual(publicProvider.generateTopology(state)).value().at("diagnosticReferences").array_items()) resolves(reference);
+    const auto topology = actual(publicProvider.generateTopology(state));
+    for (const auto& reference : topology.value().at("diagnosticReferences").array_items()) resolves(reference);
     const auto plan = actual(publicProvider.generateMaterializationPlan(state)); for (const auto& reference : plan.value().at("diagnosticReferences").array_items()) resolves(reference);
     const auto emission = actual(publicProvider.planArtifactEmission(plan)); for (const auto& entry : emission.value().at("traceability").array_items()) resolves(entry.at("diagnosticReference"));
     auto foreign = admissibility.value().at("diagnosticReference"); foreign["diagnosticID"] = "foreign-envelope";

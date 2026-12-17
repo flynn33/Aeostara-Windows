@@ -4,11 +4,12 @@
 #include "AeostaraCore/IAshBindingProvider.h"
 #include "AeostaraCore/Diagnostics.h"
 #include <algorithm>
+#include <bitset>
 #include <set>
 #include <stdexcept>
 namespace Aeostara {
 namespace {
-constexpr const char* sourceRoot = "https://github.com/flynn33/ASH-Pattern-System/blob/e123f5d7fdbb381179971f721a3292c31eb1cbc2/";
+constexpr const char* sourceRoot = "https://github.com/flynn33/ASH-Pattern-System/blob/72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123/";
 Json rule(const char* id, const char* family, const char* source) { return {{"ruleID", id}, {"ruleFamily", family}, {"sourceReference", std::string(sourceRoot) + source}}; }
 DiagnosticBundle diagnosticBundle(const Json& evidence, const std::string& source, const char* id, const char* family, const std::string& explanation) {
     const char* ruleSource = "specs/core/ash-state-space.pseudo.md";
@@ -32,12 +33,41 @@ OperationFailure linkedFailure(OperationFailure error) {
 OperationFailure blocked(std::string phase, std::string message, const Json& evidence) { return linkedFailure(OperationFailure(operationPhase(phase), OperationCode::Blocked, std::move(message), evidence)); }
 OperationFailure failed(std::string phase, const std::exception& error) { return linkedFailure(OperationFailure(operationPhase(phase), OperationCode::Failed, error.what())); }
 std::optional<OperationFailure> terminalContextFailure(const Json& bindings, const char* operation, const Json& input) {
-    if (!bindings.contains("completeSemanticInput")) return std::nullopt;
-    const auto& complete = bindings.at("completeSemanticInput"); validateCompleteSemanticInput(complete);
-    const auto& lifecycle = complete.at("lifecycleContext");
-    if (!lifecycle.at("is_in_safe_halt").get<bool>()) return std::nullopt;
-    Json evidence{{"attemptedOperation", operation}, {"input", input}, {"completeSemanticInputHash", hashCompleteSemanticInput(complete)},
-        {"lifecycleContext", lifecycle}, {"systemStateClass", "SAFE_HALT"}, {"recoveryCategory", "TERMINAL_NO_RECOVERY"}};
+    Json evidence{{"attemptedOperation", operation}, {"input", input}};
+    if (bindings.contains("runtimeMode") || bindings.contains("operationalContext")) {
+        if (bindings.contains("completeSemanticInput") || !bindings.contains("runtimeMode") || !bindings.contains("operationalContext"))
+            return blocked("CLASSIFY", "Ambiguous or incomplete operational context", evidence);
+        const auto& mode = bindings.at("runtimeMode");
+        const auto& context = bindings.at("operationalContext");
+        // Validate the context independently of permission to act. A pure
+        // transition remains available for any realm under normal operation.
+        if (mode != Json("SAFE_HALT")) {
+            if (mode != Json("NORMAL")) return blocked("CLASSIFY", "Runtime mode forbids transitions", evidence);
+            BaseContracts::validate_contract(BaseContracts::ContractKind::OperationalContext, context);
+            const Json* state = input.contains("coordinates") ? &input : nullptr;
+            if (input.contains("state")) state = &input.at("state");
+            if (input.contains("inputState")) state = &input.at("inputState");
+            if (!state || assessState(state->at("coordinates"), context, mode).at("assessment_blocked").get<bool>())
+                return blocked("CLASSIFY", "Invalid APS context for transition", evidence);
+            return std::nullopt;
+        }
+        evidence["runtimeMode"] = mode;
+        evidence["contextDigest"] = sha256(context.dump());
+    } else {
+        if (!bindings.contains("completeSemanticInput")) return std::nullopt;
+        const auto& complete = bindings.at("completeSemanticInput");
+        validateCompleteSemanticInput(complete);
+        const auto& lifecycle = complete.at("lifecycleContext");
+        if (!lifecycle.at("is_in_safe_halt").get<bool>()) {
+            if (lifecycle.at("is_in_containment").get<bool>() || lifecycle.value("is_failed", false))
+                return blocked("CLASSIFY", "Runtime mode forbids transitions", evidence);
+            return std::nullopt;
+        }
+        evidence["completeSemanticInputHash"] = hashCompleteSemanticInput(complete);
+        evidence["lifecycleContext"] = lifecycle;
+    }
+    evidence["systemStateClass"] = "SAFE_HALT";
+    evidence["recoveryCategory"] = "TERMINAL_NO_RECOVERY";
     OperationFailure error(OperationPhase::Halt, OperationCode::Blocked, "Supplied SAFE_HALT lifecycle context prohibits further state transitions or generation", evidence);
     error.unavailableEvidence.push_back({"priorSafeHaltDiagnosticChain", "The complete triggering safe-halt history was not supplied; this rejection does not manufacture or resume that history"});
     AshDiagnosticContext context{"RECOVERY", "DETECTION", "TERMINAL", "terminal-attempt-" + sha256(evidence.dump()),
@@ -51,22 +81,11 @@ std::optional<OperationFailure> terminalContextFailure(const Json& bindings, con
 }
 AshState validatedState(const BaseContracts::AshState& dto) {
     const auto& value = dto.value(); const auto state = parseAshState(value.at("coordinates"));
-    if (value.at("sourceReference").get<std::string>().empty() || value.at("stateID").get<std::string>().empty() || value.at("canonicalHash") != Json(sha256(value.at("coordinates").dump()))) throw std::invalid_argument("State identity/source/hash is not genuine"); return state;
-}
-OperationFailure unsuitableNormalizedState(const BaseContracts::AshState& state, const StateDiagnostic& diagnosis, const char* operation, const char* contract) {
-    Json evidence{{"state", state.value()}, {"attemptedOperation", operation}, {"admissibility", diagnosis.admissibility}, {"normalizationStatus", diagnosis.normalizationStatus}};
-    OperationFailure error(OperationPhase::Plan, OperationCode::Blocked, "Operation requires a recognized valid normalized state; input was not implicitly normalized", evidence);
-    AshDiagnosticContext context{"STATE_VALIDITY", "DETECTION", "BLOCKED", "unsuitable-state-" + sha256(evidence.dump()), {error.message}};
-    const auto bundle = makeAshDiagnosticBundle(context, "ERROR", error.message, evidence,
-        Json::array({rule("ASH-STATE-VALIDITY-001", "ASH-STATE", "specs/core/state-validity-diagnostics.pseudo.md")}),
-        {std::string(sourceRoot) + "specs/core/state-validity-diagnostics.pseudo.md", std::string(sourceRoot) + contract});
-    error.diagnosticChain = bundle.chain; error.diagnosticPersistence = DiagnosticPersistence::NotRequested;
-    std::erase_if(error.unavailableEvidence, [](const UnavailableEvidence& item) { return item.field == "diagnosticChain"; });
-    return error;
+    if (value.at("sourceReference").get<std::string>().empty() || value.at("stateID") != Json(realmID(state)) || value.at("canonicalHash") != Json(sha256(value.at("coordinates").dump()))) throw std::invalid_argument("State identity/source/hash is not genuine"); return state;
 }
 Json makeState(const AshState& bits, const std::string& source) {
     auto coordinates = stateJson(bits); const auto hash = sha256(coordinates.dump());
-    return {{"stateID", "ASH-STATE-" + hash}, {"coordinates", coordinates}, {"sourceReference", source}, {"canonicalHash", hash}};
+    return {{"stateID", realmID(bits)}, {"coordinates", coordinates}, {"sourceReference", source}, {"canonicalHash", hash}};
 }
 AshState transformed(const AshState& state, const AshState& codeword) {
     const auto& words = canonicalCodewords(); if (std::find(words.begin(), words.end(), codeword) == words.end()) throw std::invalid_argument("Codeword not in canonical C");
@@ -102,29 +121,47 @@ OperationAttempt<BaseContracts::DiagnosticChain> AshBindingProvider::resolveDiag
     } catch (const std::exception& error) { return failed("EXPORT", error); }
 }
 OperationAttempt<BaseContracts::AdmissibilityResult> AshBindingProvider::evaluateAdmissibility(const BaseContracts::AshState& state) const {
-    try { const auto actual = validatedState(state); const auto diagnosis = environment_.diagnose(actual); const auto bundle = diagnostic(state.value(), "specs/core/state-admissibility.pseudo.md", "ASH-ADMISSIBILITY-CLASSIFICATION-001", "ASH-ADMISSIBILITY");
-        Json orbit = Json::array(); for (const auto& member : diagnosis.orbit) orbit.array_items().push_back(stateJson(member));
-        return BaseContracts::AdmissibilityResult(Json{{"resultID", "admissibility-" + sha256(state.value().dump())}, {"stateReference", state.value().at("stateID")}, {"status", diagnosis.admissibility}, {"orbitReference", "orbit-" + sha256(orbit.dump())}, {"diagnosticReference", bundle.reference}});
+    try {
+        const auto actual = validatedState(state);
+        const auto bundle = diagnostic(state.value(), "specs/core/state-admissibility.pseudo.md",
+            "ASH-ADMISSIBILITY-CLASSIFICATION-001", "ASH-ADMISSIBILITY");
+        return BaseContracts::AdmissibilityResult(Json{
+            {"resultID", "admissibility-" + sha256(state.value().dump())},
+            {"stateReference", stateSignature(actual)}, {"status", "WELL_FORMED_REALM"},
+            {"inputStatus", "WELL_FORMED"}, {"orbitReference", orbitID(actual)}, {"diagnosticReference", bundle.reference}});
     } catch (const std::exception& error) { return failed("ADMISSIBILITY", error); }
 }
 OperationAttempt<BaseContracts::StateValidityDiagnostic> AshBindingProvider::diagnoseState(const BaseContracts::AshState& state) const {
-    try { const auto actual = validatedState(state); const auto diagnosis = environment_.diagnose(actual); Json evidence = Json::object(); evidence["state"] = state.value(); evidence["transformationCompatibility"] = diagnosis.transformationCompatibility; evidence["fixedCatalog"] = environment_.catalog(); evidence["orbit"] = Json::array(); for (const auto& member : diagnosis.orbit) evidence["orbit"].array_items().push_back(stateJson(member));
+    try {
+        const auto actual = validatedState(state);
+        const Json evidence{{"state", state.value()}, {"orbit", orbitID(actual)}};
         const auto bundle = diagnostic(evidence, "specs/core/state-validity-diagnostics.pseudo.md", "ASH-STATE-VALIDITY-001", "ASH-STATE");
-        // The frozen base field is RecoveryCategory, unlike ASH's relevance
-        // vocabulary. Obtain a real category from full lifecycle context.
-        if (!bindings_.contains("completeSemanticInput")) return blocked("DIAGNOSE", "Frozen diagnostic requires recovery category; complete classification context unavailable", evidence);
-        auto analyzed = environment_.analyze(bindings_.at("completeSemanticInput")); if (auto error = std::get_if<OperationFailure>(&analyzed)) return linkedFailure(*error);
-        const auto& analysis = std::get<SemanticAnalysis>(analyzed); if (analysis.projection.state != actual) throw std::invalid_argument("Diagnostic lifecycle context state differs from actual input");
-        return BaseContracts::StateValidityDiagnostic(Json{{"stateValidityDiagnosticID", "diagnosis-" + sha256(evidence.dump())}, {"diagnosticEnvelope", bundle.envelope}, {"admissibilityStatus", diagnosis.admissibility}, {"normalizationStatus", diagnosis.normalizationStatus}, {"recoverabilityRelevance", to_string(analysis.recovery)}});
+        return BaseContracts::StateValidityDiagnostic(Json{
+            {"stateValidityDiagnosticID", "diagnosis-" + sha256(evidence.dump())}, {"diagnosticEnvelope", bundle.envelope},
+            {"admissibilityStatus", "WELL_FORMED_REALM"}, {"inputStatus", "WELL_FORMED"},
+            {"rawCandidateReference", state.value().at("sourceReference")},
+            {"stateReference", stateSignature(actual)}, {"orbitReference", orbitID(actual)}});
     } catch (const std::exception& error) { return failed("DIAGNOSE", error); }
 }
 OperationAttempt<BaseContracts::SystemStateClass> AshBindingProvider::classifyState(const BaseContracts::StateValidityDiagnostic& dto) const {
     try {
-        if (!bindings_.contains("completeSemanticInput")) return blocked("CLASSIFY", "Complete immutable classification context unavailable", dto.value());
-        const auto& value = dto.value(); const auto& evidence = value.at("diagnosticEnvelope").at("evidence");
+        const auto& value = dto.value();
+        const auto& evidence = value.at("diagnosticEnvelope").at("evidence");
         if (!evidence.contains("state")) return blocked("CLASSIFY", "Full state evidence absent from supplied diagnostic", value);
-        const auto state = validatedState(BaseContracts::AshState(evidence.at("state"))); const auto computed = environment_.diagnose(state);
-        if (value.at("admissibilityStatus") != Json(computed.admissibility) || value.at("normalizationStatus") != Json(computed.normalizationStatus)) throw std::invalid_argument("Supplied diagnostic differs from actual canonical diagnosis");
+        const auto candidate = BaseContracts::AshState(evidence.at("state"));
+        const auto state = validatedState(candidate);
+        auto computed = diagnoseState(candidate);
+        if (const auto* error = std::get_if<OperationFailure>(&computed)) return *error;
+        if (std::get<BaseContracts::StateValidityDiagnostic>(computed) != dto)
+            throw std::invalid_argument("Supplied diagnostic differs from actual canonical diagnosis");
+        if (bindings_.contains("operationalContext") || bindings_.contains("runtimeMode")) {
+            if (bindings_.contains("completeSemanticInput") || !bindings_.contains("operationalContext") || !bindings_.contains("runtimeMode"))
+                return blocked("CLASSIFY", "Ambiguous or incomplete operational context", value);
+            const auto assessment = assessState(stateJson(state), bindings_.at("operationalContext"), bindings_.at("runtimeMode"));
+            if (assessment.at("assessment_blocked").get<bool>()) return blocked("CLASSIFY", "Invalid APS context", assessment);
+            return BaseContracts::SystemStateClass(assessment.at("state_class"));
+        }
+        if (!bindings_.contains("completeSemanticInput")) return blocked("CLASSIFY", "Complete immutable classification context unavailable", value);
         auto analyzed = environment_.analyze(bindings_.at("completeSemanticInput")); if (auto error = std::get_if<OperationFailure>(&analyzed)) return linkedFailure(*error);
         const auto& analysis = std::get<SemanticAnalysis>(analyzed); if (analysis.projection.state != state) throw std::invalid_argument("Classifier lifecycle context state differs from diagnostic");
         return BaseContracts::SystemStateClass(Json(to_string(analysis.stateClass)));
@@ -136,48 +173,98 @@ OperationAttempt<BaseContracts::TransitionResult> AshBindingProvider::applyCodew
         const auto input = validatedState(BaseContracts::AshState(value.at("inputState"))); const auto output = transformed(input, parseAshState(value.at("codeword")));
         if (validatedState(BaseContracts::AshState(value.at("outputState"))) != output) throw std::invalid_argument("Requested transformation output differs from actual XOR");
         Json evidence = Json::object(); evidence["transformation"] = value; const auto bundle = diagnostic(evidence, "specs/algorithms/transition-system.pseudo.md", "ASH-CODEWORD-STRUCTURE-001", "ASH-CODEWORD");
-        return BaseContracts::TransitionResult(Json{{"resultID", "transition-result-" + sha256(value.dump())}, {"transitionID", value.at("transformationID")}, {"inputState", value.at("inputState")}, {"outputState", makeState(output, value.at("inputState").at("sourceReference").get<std::string>())}, {"diagnosticReference", bundle.reference}});
+        return BaseContracts::TransitionResult(Json{{"resultID", "transition-result-" + sha256(value.dump())}, {"transitionID", transitionID(parseAshState(value.at("codeword")))}, {"inputState", value.at("inputState")}, {"outputState", makeState(output, value.at("inputState").at("sourceReference").get<std::string>())}, {"diagnosticReference", bundle.reference}});
     } catch (const std::exception& error) { return failed("TRANSFORM", error); }
 }
 OperationAttempt<BaseContracts::RealmIdentity> AshBindingProvider::resolveRealmIdentity(const BaseContracts::AshState& state) const {
-    try { const auto actual = validatedState(state); const auto actualDiagnosis = environment_.diagnose(actual); if (!actualDiagnosis.valid) return blocked("REALM", "Realm encoder requires a recognized valid normalized state; input was not normalized or encoded", Json{{"state", state.value()}, {"admissibility", actualDiagnosis.admissibility}, {"normalizationStatus", actualDiagnosis.normalizationStatus}}); std::string encoding; for (auto bit : actual) encoding.push_back(static_cast<char>('0' + bit)); const auto bundle = diagnostic(state.value(), "specs/core/realm-identity.pseudo.md");
-        return BaseContracts::RealmIdentity(Json{{"realmID", "ASH-REALM-" + encoding}, {"stateReference", state.value().at("stateID")}, {"encoding", encoding}, {"diagnosticReference", bundle.reference}});
+    try {
+        const auto actual = validatedState(state);
+        const auto bundle = diagnostic(state.value(), "specs/core/realm-identity.pseudo.md");
+        return BaseContracts::RealmIdentity(Json{{"realmID", realmID(actual)}, {"stateReference", stateSignature(actual)},
+            {"encoding", "F2^9-binary-vector"}, {"diagnosticReference", bundle.reference}});
     } catch (const std::exception& error) { return failed("REALM", error); }
 }
 OperationAttempt<BaseContracts::TransitionResult> AshBindingProvider::resolveTransition(const BaseContracts::AshState& state, const BaseContracts::TransitionDefinition& definition) const {
     try {
         if (auto terminal = terminalContextFailure(bindings_, "resolveTransition", Json{{"state", state.value()}, {"definition", definition.value()}})) return *terminal;
-        const auto actual = validatedState(state); const auto diagnosis = environment_.diagnose(actual);
-        if (!diagnosis.valid) return unsuitableNormalizedState(state, diagnosis, "resolveTransition", "specs/interfaces/contracts/transition-registry-contract.md");
+        const auto actual = validatedState(state);
         if (!bindings_.contains("transitionRegistry")) return blocked("TRANSITION", "Actual transition registry unavailable", definition.value());
         const auto& requested = definition.value(); const Json* selected = nullptr;
-        for (const auto& entry : bindings_.at("transitionRegistry").array_items()) if (entry.at("definition") == requested) { if (selected) throw std::invalid_argument("Duplicate transition definition"); selected = &entry; }
+        for (const auto& entry : bindings_.at("transitionRegistry").array_items()) if (entry.at("definition").at("transitionID") == requested.at("transitionID")) {
+            if (selected || entry.at("definition") != requested) throw std::invalid_argument("Conflicting transition definition");
+            selected = &entry;
+        }
         if (!selected) return blocked("TRANSITION", "Requested transition not registered", requested);
         if (selected->at("sourceReference").get<std::string>().empty()) throw std::invalid_argument("Transition applicability source absent");
-        for (const auto& condition : requested.at("preconditions").array_items()) if (condition != Json("FULL_NINE_BINARY_STATE") && condition != Json("CANONICAL_CODEWORD")) return blocked("TRANSITION", "Undefined transition applicability predicate", requested);
-        const auto codeword = parseAshState(selected->at("codeword")); const auto output = transformed(actual, codeword); Json evidence = Json::object(); evidence["inputState"] = state.value(); evidence["definition"] = requested; evidence["registeredEntry"] = *selected; const auto bundle = diagnostic(evidence, "specs/algorithms/transition-system.pseudo.md", "ASH-CODEWORD-STRUCTURE-001", "ASH-CODEWORD");
+        for (const auto& condition : requested.at("preconditions").array_items()) if (condition != Json("FULL_NINE_BINARY_STATE") && condition != Json("CANONICAL_CODEWORD") && condition != Json("Input is a full nine-bit state. The mask is a canonical member.")) return blocked("TRANSITION", "Undefined transition applicability predicate", requested);
+        const auto codeword = parseAshState(selected->at("codeword"));
+        if (requested.at("transitionID") != Json(transitionID(codeword)) || requested.at("codewordReference") != Json(codewordID(codeword)))
+            throw std::invalid_argument("Registered mask does not match APS transition and codeword rank");
+        const auto output = transformed(actual, codeword); Json evidence = Json::object(); evidence["inputState"] = state.value(); evidence["definition"] = requested; evidence["registeredEntry"] = *selected; const auto bundle = diagnostic(evidence, "specs/algorithms/transition-system.pseudo.md", "ASH-CODEWORD-STRUCTURE-001", "ASH-CODEWORD");
         return BaseContracts::TransitionResult(Json{{"resultID", "transition-result-" + sha256(evidence.dump())}, {"transitionID", requested.at("transitionID")}, {"inputState", state.value()}, {"outputState", makeState(output, selected->at("sourceReference").get<std::string>())}, {"diagnosticReference", bundle.reference}});
     } catch (const std::exception& error) { return failed("TRANSITION", error); }
 }
 OperationAttempt<BaseContracts::TopologyPlan> AshBindingProvider::generateTopology(const BaseContracts::AshState& state) const {
     try {
-        const auto actual = validatedState(state); const auto diagnosis = environment_.diagnose(actual);
-        if (!diagnosis.valid) return unsuitableNormalizedState(state, diagnosis, "generateTopology", "specs/interfaces/contracts/topology-generator-contract.md");
-        if (!bindings_.contains("topology")) return blocked("TOPOLOGY", "Explicit topology depth/seed/source unavailable", state.value());
-        const auto& context = bindings_.at("topology"); const auto depth = context.at("depth").get<int>(); const auto seed = context.at("seed").get<std::string>();
-        if (depth < 0 || depth > 8 || seed.empty() || context.at("sourceReference").get<std::string>().empty()) throw std::invalid_argument("Invalid/unbounded topology request");
-        if (depth == 0) return blocked("TOPOLOGY", "Depth-zero topology has no edges; frozen TopologyPlan requires at least one genuine edge", context);
-        Json allNodes = Json::array(); Json edges = Json::array(); Json current = Json::array();
-        Json root{{"node_id", seed}, {"parent_id", nullptr}, {"depth", 0}, {"ordinal", 0}, {"branch_kind", "root"}, {"path_token", seed}}; current.array_items().push_back(root); allNodes.array_items().push_back(root);
-        for (int generation = 1; generation <= depth; ++generation) {
-            Json next = Json::array(); int ordinal = 0;
-            for (const auto& parent : current.array_items()) for (const char* kind : {"continuation", "positive", "negative"}) {
-                const auto id = parent.at("node_id").get<std::string>() + "/" + kind; Json child{{"node_id", id}, {"parent_id", parent.at("node_id")}, {"depth", generation}, {"ordinal", ordinal++}, {"branch_kind", kind}, {"path_token", id}};
-                next.array_items().push_back(child); allNodes.array_items().push_back(child); edges.array_items().push_back(Json{{"parent_id", parent.at("node_id")}, {"child_id", id}});
-            } current = std::move(next);
+        const auto actual = validatedState(state);
+        if (!bindings_.contains("topology")) return blocked("TOPOLOGY", "Explicit topology context unavailable", state.value());
+        const auto& context = bindings_.at("topology");
+        const auto depth = context.at("depth").get<int>();
+        const auto profile = context.value("profile", "aps-structural-2.0");
+        const bool assigned = profile == "ash-model-1.1.0";
+        if (!context.at("depth").is_integer_token() || depth < 0 || depth > 6 ||
+            context.at("sourceReference").get<std::string>().empty() || (!assigned && profile != "aps-structural-2.0"))
+            throw std::invalid_argument("Invalid topology request or unsupported profile");
+        if (assigned) {
+            if (auto terminal = terminalContextFailure(bindings_, "generateTopology", state.value())) return *terminal;
+            if (std::count(actual.begin(), actual.end(), 1) % 2 != 0)
+                return blocked("TOPOLOGY", "ASH-Model root requires even parity", state.value());
         }
-        Json evidence{{"state", state.value()}, {"topologyContext", context}}; const auto bundle = diagnostic(evidence, "specs/algorithms/topology-expansion.pseudo.md");
-        return BaseContracts::TopologyPlan(Json{{"topologyID", "topology-" + sha256(evidence.dump())}, {"rootState", state.value()}, {"nodes", current}, {"edges", edges}, {"lineage", Json{{"allNodes", allNodes}, {"depth", depth}, {"seed", seed}}}, {"diagnosticReferences", Json::array({bundle.reference})}});
+        struct Branch { std::string path; AshState state; unsigned message; unsigned denominator; };
+        static const std::array<AshState, 4> generators{parseAshState("111100000"), parseAshState("110011000"),
+                                                        parseAshState("101010100"), parseAshState("100110001")};
+        std::vector<Branch> level{{"R", actual, 0, 1}};
+        Json nodes = Json::array(), edges = Json::array(), leaves = Json::array();
+        for (int generation = 0; generation <= depth; ++generation) {
+            std::vector<Branch> next;
+            int ordinal = 0;
+            for (const auto& node : level) {
+                auto id = node.path;
+                std::replace(id.begin(), id.end(), '/', '.');
+                const Json parent = generation == 0 ? Json(nullptr) : Json(node.path.substr(0, node.path.size() - 2));
+                nodes.push_back(Json{{"node_id", "APS-NODE-" + id}, {"path", node.path}, {"depth", generation},
+                    {"generation_ordinal", ordinal++}, {"global_ordinal", nodes.size()}, {"parent_path", parent},
+                    {"is_leaf", generation == depth}});
+                if (generation == depth) { leaves.push_back(node.path); continue; }
+                for (const char token : {'C', 'P', 'N'}) {
+                    Branch child = node;
+                    child.path += '/';
+                    child.path += token;
+                    Json edge{{"from", node.path}, {"to", child.path}};
+                    if (assigned) {
+                        const auto index = (static_cast<unsigned>(generation) + (token == 'N' ? 1U : 0U)) % 4;
+                        const auto mask = token == 'C' ? AshState{} : generators[index];
+                        child.state = transformed(node.state, mask);
+                        if (token != 'C') child.message ^= (8U >> index);
+                        child.denominator *= token == 'C' ? 2U : 4U;
+                        edge["transitionID"] = transitionID(mask);
+                        edge["targetRealm"] = realmID(child.state);
+                        edge["message"] = std::bitset<4>(child.message).to_string();
+                        edge["weight"] = Json::array({1, child.denominator});
+                    }
+                    next.push_back(std::move(child));
+                    edges.push_back(std::move(edge));
+                }
+            }
+            level = std::move(next);
+        }
+        const Json evidence{{"state", state.value()}, {"topologyContext", context}};
+        const auto bundle = diagnostic(evidence, "specs/algorithms/branching-semantics.pseudo.md");
+        const Json lineage{{"depth", depth}, {"profile", profile}, {"leafCount", leaves.size()},
+                           {"totalNodes", nodes.size()}, {"leaves", leaves}};
+        return BaseContracts::TopologyPlan(Json{{"topologyID", profile + "/" + realmID(actual) + "/" + std::to_string(depth)},
+            {"rootState", state.value()}, {"nodes", nodes}, {"edges", edges}, {"lineage", lineage},
+            {"diagnosticReferences", Json::array({bundle.reference})}});
     } catch (const std::exception& error) { return failed("TOPOLOGY", error); }
 }
 OperationAttempt<std::vector<BaseContracts::AxiomDiagnostic>> AshBindingProvider::evaluateAxioms(const BaseContracts::AshState& state) const {

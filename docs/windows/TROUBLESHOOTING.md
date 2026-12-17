@@ -4,7 +4,7 @@ Use [BUILD_AND_TEST.md](BUILD_AND_TEST.md) for exact build commands and [SDK_GUI
 
 | Observed failure | Check |
 |---|---|
-| CMake rejects the SDK compiler or platform | Use Windows x64, v143, MSVC 19.44.35223.0, and the documented Windows SDK. Other tuples are not qualified by this release. |
+| CMake rejects the SDK compiler or platform | Use Windows x64, v143, MSVC 19.44.35230.0, and the documented Windows SDK. Other tuples are not qualified by this release. |
 | Header rejects runtime or configuration | Match Debug with `/MDd` or Release with `/MD`; keep exceptions and RTTI enabled and use C++20. |
 | `LNK2038` reports a mismatch | Check configuration, CRT, compiler, and SDK identity in every linked object. Preserve the package checks. |
 | An installed header cannot be found | Link `Aeostara::Core` through the installed CMake package or import the native NuGet props/targets; inspect the actual package payload. |

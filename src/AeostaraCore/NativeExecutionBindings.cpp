@@ -38,7 +38,7 @@ OperationFailure pureFailure(OperationPhase phase, OperationCode code, const std
     auto result = operationFailureFromException(phase, code, cause);
     try {
         const auto hash = hashCompleteSemanticInput(input);
-        const std::string source = "https://github.com/flynn33/ASH-Pattern-System/blob/e123f5d7fdbb381179971f721a3292c31eb1cbc2/specs/core/ash-state-space.pseudo.md";
+        const std::string source = "https://github.com/flynn33/ASH-Pattern-System/blob/72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123/specs/core/ash-state-space.pseudo.md";
         const auto bundle = makeAshDiagnosticBundle(AshDiagnosticContext{"STATE_VALIDITY", "DETECTION", "BLOCKED", hash, {cause.what()}}, "ERROR", cause.what(),
             Json{{"actualPhase", to_string(phase)}, {"inputHash", hash}, {"failureEvidence", result.evidence}},
             Json::array({Json{{"ruleID", "ASH-STATE-STRUCTURE-001"}, {"ruleFamily", "ASH-STATE"}, {"sourceReference", source}}}), {source});
@@ -51,7 +51,7 @@ DiagnosticBundle planningDiagnostic(const SemanticPlan& plan, const Json& input)
     for (const std::string phase : {"OBSERVE", "NORMALIZE", "PROJECT", "DIAGNOSE", "CLASSIFY", "PLAN"}) {
         const bool classified = phase == "CLASSIFY" || phase == "PLAN";
         const bool diagnosed = phase == "DIAGNOSE";
-        const std::string source = "https://github.com/flynn33/ASH-Pattern-System/blob/e123f5d7fdbb381179971f721a3292c31eb1cbc2/specs/core/" +
+        const std::string source = "https://github.com/flynn33/ASH-Pattern-System/blob/72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123/specs/core/" +
             std::string(classified ? "system-state-classification.pseudo.md" : diagnosed ? "state-validity-diagnostics.pseudo.md" : "ash-state-space.pseudo.md");
         const std::string rule = classified ? "ASH-CLASSIFICATION-MAPPING-001" : diagnosed ? "ASH-STATE-VALIDITY-001" : "ASH-STATE-STRUCTURE-001";
         const std::string message = "Actual immutable semantic calculation completed: " + phase;
@@ -67,7 +67,7 @@ DiagnosticBundle planningDiagnostic(const SemanticPlan& plan, const Json& input)
 }
 Json frozenState(const AshState& state, const std::string& source) {
     const auto coordinates = stateJson(state); const auto hash = sha256(coordinates.dump());
-    return Json{{"stateID", "state-" + hash}, {"coordinates", coordinates}, {"sourceReference", source}, {"canonicalHash", hash}};
+    return Json{{"stateID", realmID(state)}, {"coordinates", coordinates}, {"sourceReference", source}, {"canonicalHash", hash}};
 }
 BaseContracts::VerificationPlan verificationPlan(const SemanticPlan& plan, const DiagnosticBundle& diagnostic) {
     const auto expected = plan.analysis.selectedTarget.value_or(plan.analysis.projection.state);
@@ -176,7 +176,7 @@ OperationAttempt<NativePlanningResult> NativeExecutionSession::planCaptured() co
 
 DiagnosticBundle NativeExecutionSession::diagnostic(OperationPhase phase, const std::string& message, const Json& evidence, bool failed, OperationCode code) const {
     const bool recovery = phase == OperationPhase::Execute || phase == OperationPhase::Verify || phase == OperationPhase::Rollback || phase == OperationPhase::Backup;
-    const std::string source = std::string("https://github.com/flynn33/ASH-Pattern-System/blob/e123f5d7fdbb381179971f721a3292c31eb1cbc2/specs/core/") +
+    const std::string source = std::string("https://github.com/flynn33/ASH-Pattern-System/blob/72b0a4e3dbf1f16f04c4a97a2f4626d8ddc48123/specs/core/") +
         (recovery ? "recoverability-semantics.pseudo.md" : "system-state-classification.pseudo.md");
     const bool recoveryStage = recovery || (!state_->chain.is_null() && state_->chain.at("diagnostics").array_items().back().at("evidence").at("ashDiagnostic").at("stage") == Json("RECOVERY"));
     AshDiagnosticContext context{recovery ? "RECOVERY" : "STATE_VALIDITY", recoveryStage ? "RECOVERY" : "CLASSIFICATION", failed ? "BLOCKED" : "RESOLVED",
@@ -405,9 +405,19 @@ OperationAttempt<BaseContracts::VerificationResult> NativeExecutionSession::veri
         auto projected = environment_.project(observed); if (const auto* error = std::get_if<OperationFailure>(&projected)) return failAndRestore(*error);
         const auto state = std::get<Projection>(projected).state; const auto expected = parseAshState(requested.value().at("expectedSemanticState").at("coordinates"));
         const auto diagnosis = environment_.diagnose(state); const auto invariants = environment_.evaluateInvariants(input_, document, "LIFECYCLE_SUCCESS_POSTCONDITION", state_->planning->semanticPlan.operations);
-        const bool passed = document == state_->planning->semanticPlan.expectedDocument && state == expected && diagnosis.valid &&
-            classifySystemState(diagnosis, false, false, false, false) == SystemClass::Stable && invariants.passed;
-        const auto bundle = diagnostic(OperationPhase::Verify, passed ? "Actual complete repair target verified" : "Actual repair verification failed", Json{{"rawHash", state_->rawAfter}, {"allPostconditionsPassed", passed}, {"invariantResults", invariants.results}}, !passed);
+        const auto& analysis = state_->planning->semanticPlan.analysis;
+        const auto observedState = stateJson(state);
+        const bool stable = assessState(observedState, analysis.operationalContext, "NORMAL").at("state_class") == Json("STABLE");
+        const bool correction = analysis.recovery == RecoveryCategory::ApplyCorrection;
+        const bool passed = document == state_->planning->semanticPlan.expectedDocument && state == expected &&
+            diagnosis.valid && stable && invariants.passed &&
+            (!correction || verifyCorrection(analysis.assessment, analysis.operationalContext, observedState) == "RECOVERED");
+        Json evidence{{"rawHash", state_->rawAfter}, {"allPostconditionsPassed", passed}, {"invariantResults", invariants.results}};
+        if (correction && !passed) {
+            evidence["outcome"] = "RECOVERY_FAILED";
+            evidence["nextCategory"] = "FALLBACK_REQUIRED";
+        }
+        const auto bundle = diagnostic(OperationPhase::Verify, passed ? "Actual complete repair target verified" : "Actual repair verification failed", evidence, !passed);
         state_->verification = BaseContracts::VerificationResult(Json{{"verificationResultID", "verification-result-" + sha256(Json{{"planID", requested.value().at("verificationPlanID")}, {"rawHash", state_->rawAfter}, {"passed", passed}}.dump())},
             {"verificationPlanID", requested.value().at("verificationPlanID")}, {"status", passed ? "PASSED" : "FAILED"},
             {"expectedSemanticState", requested.value().at("expectedSemanticState")}, {"actualSemanticState", frozenState(state, "actual-target:" + state_->identity + ":" + state_->rawAfter)}, {"diagnosticReference", bundle.reference}});
@@ -448,6 +458,17 @@ OperationFailure NativeExecutionSession::failAndRestore(OperationPhase phase, Op
 }
 OperationFailure NativeExecutionSession::failAndRestore(OperationFailure error) const {
     if (state_->failure) return *state_->failure;
+    // A malformed or unreadable post-state can fail before verify() builds a
+    // VerificationResult. Preserve that failure and record the APS disposition
+    // without attempting an unapproved fallback write.
+    if (state_->armed && state_->planning &&
+        state_->planning->semanticPlan.analysis.recovery == RecoveryCategory::ApplyCorrection &&
+        (error.phase == OperationPhase::Project || error.phase == OperationPhase::Verify ||
+         error.phase == OperationPhase::Execute)) {
+        if (!error.evidence.is_object()) error.evidence = Json{{"availableEvidence", error.evidence}};
+        error.evidence["outcome"] = "RECOVERY_FAILED";
+        error.evidence["nextCategory"] = "FALLBACK_REQUIRED";
+    }
     auto captured = reject(error.phase, error.code, error.message, error.evidence);
     captured.mappingStatus = error.mappingStatus;
     for (const auto& unavailable : error.unavailableEvidence) if (unavailable.field != "diagnosticChain") captured.unavailableEvidence.push_back(unavailable);

@@ -8,7 +8,7 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>v143</PlatformToolset><CharacterSet>Unicode</CharacterSet></PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
-  <Import Project="packages\Aeostara.Windows.SDK.0.1.0-rc.1\build\native\Aeostara.Windows.SDK.props" />
+  <Import Project="packages\Aeostara.Windows.SDK.0.1.0-rc.2\build\native\Aeostara.Windows.SDK.props" />
   <PropertyGroup><OutDir>$(MSBuildThisFileDirectory)bin\$(Configuration)\</OutDir><IntDir>$(MSBuildThisFileDirectory)obj\$(Configuration)\</IntDir><TargetName>AeostaraSdkClient</TargetName></PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile><WarningLevel>Level4</WarningLevel><TreatWarningAsError>true</TreatWarningAsError><LanguageStandard>stdcpp20</LanguageStandard><ExceptionHandling>Sync</ExceptionHandling><RuntimeTypeInfo>true</RuntimeTypeInfo><DebugInformationFormat>OldStyle</DebugInformationFormat><AdditionalOptions>/utf-8 /permissive- %(AdditionalOptions)</AdditionalOptions></ClCompile>
@@ -18,5 +18,5 @@
   <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'"><ClCompile><RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary><Optimization>MaxSpeed</Optimization><PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile></ItemDefinitionGroup>
   <ItemGroup><ClCompile Include="main.cpp" /><None Include="packages.config" /><None Include="synthetic-input.json" /></ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
-  <Import Project="packages\Aeostara.Windows.SDK.0.1.0-rc.1\build\native\Aeostara.Windows.SDK.targets" />
+  <Import Project="packages\Aeostara.Windows.SDK.0.1.0-rc.2\build\native\Aeostara.Windows.SDK.targets" />
 </Project>

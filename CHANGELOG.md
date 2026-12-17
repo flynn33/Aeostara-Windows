@@ -2,6 +2,12 @@
 
 All notable changes to Aeostara will be documented in this file.
 
+## [0.1.0-rc.2]
+
+- Bind all 61 contracts to the Aeostara 2.0 development revision and use ASH-Model 1.1.0 for the 16 transition masks, 512 realms and 32 orbits.
+- Require explicit target resolution for ambiguous corrections. Add context-bound assessment, correction checks and fallback selection.
+- Update the public client, conformance vectors and compiler requirement to MSVC 19.44.35230. Rebuild clients against the matching headers and libraries. Follow the [migration guide](docs/windows/ASH_CONFORMANCE.md) before reusing stored data.
+
 ## [0.1.0-rc.1] - 2026-10-11
 
 ### Windows SDK

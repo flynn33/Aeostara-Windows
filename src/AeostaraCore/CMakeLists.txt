@@ -5,7 +5,7 @@ add_library(AeostaraCore STATIC
     Version.cpp Contracts.cpp Invariant.cpp InvariantParser.cpp JsonPath.cpp DriftAnalyzer.cpp
     RepairPlanner.cpp PolicyEvaluator.cpp BackupManager.cpp Verification.cpp RollbackManager.cpp
     AuditTrail.cpp HealingEngine.cpp JsonConfigAdapter.cpp FileSystem.cpp Json.cpp BaseContracts.cpp
-    SemanticMapping.cpp AshBinding.cpp BasePolicyGate.cpp BaseDocumentBindings.cpp BaseAuditBindings.cpp NativeRequestBinding.cpp WindowsAtomicFileSystem.cpp NativeExecutionBindings.cpp
+    SemanticMapping.cpp AshAssessment.cpp AshBinding.cpp BasePolicyGate.cpp BaseDocumentBindings.cpp BaseAuditBindings.cpp NativeRequestBinding.cpp WindowsAtomicFileSystem.cpp NativeExecutionBindings.cpp
     ../AeostaraDiagnostics/Diagnostics.cpp)
 if(AEOSTARA_DIAGNOSTIC_PROFILE STREQUAL "LEAN")
     target_sources(AeostaraCore PRIVATE ../AeostaraDiagnostics/DiagnosticsLean.cpp)

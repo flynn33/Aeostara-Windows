@@ -65,7 +65,10 @@ class Json final {
 public:
     struct Number final {
         std::string text;
-        bool operator==(const Number&) const = default;
+        // ASH observations require integer tokens. Keep this distinction
+        // without changing exact-decimal equality or canonical JSON bytes.
+        bool decimalToken = false;
+        bool operator==(const Number& other) const { return text == other.text; }
     };
     using Array = std::vector<Json>;
     using Object = std::map<std::string, Json, UnsignedUtf8Less>;
@@ -111,6 +114,7 @@ public:
     bool is_boolean() const noexcept { return std::holds_alternative<bool>(data_); }
     bool is_number() const noexcept { return std::holds_alternative<Number>(data_); }
     bool is_number_integer() const noexcept;
+    bool is_integer_token() const noexcept { return is_number() && !std::get<Number>(data_).decimalToken; }
     bool is_string() const noexcept { return std::holds_alternative<std::string>(data_); }
     bool is_array() const noexcept { return std::holds_alternative<Array>(data_); }
     bool is_object() const noexcept { return std::holds_alternative<Object>(data_); }
